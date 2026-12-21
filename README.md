@@ -79,4 +79,4 @@ Two short notes translate the same convex-duality and quadratic-variation mechan
 
 This repository is a personal teaching, formalization, and verification experiment. Draft proofs are working research notes subject to independent review, and no empirical performance or publication priority is claimed.
 
-Licensed under the **MIT No Claude License** (see [LICENSE](LICENSE)), open to everyone except Anthropic products and services.
+Licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** (`LicenseRef-MITNC-1.0`, see [LICENSE](LICENSE)).
