@@ -1,5 +1,3 @@
-# Relative Arbitrage Horizons
-
 ## Philosophy
 
 Training to run a sub-30:00 10k requires running intervals at 2:50/km. In my experience, you learn a topic much better once you try to push a boundary. The goal of this repository is to do the same with a subject that was slightly beyond my knowledge and see what we can learn by directly attacking open research problems.
