@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+
+\title{\textbf{Question 4: Which Extra Market Constraints Shorten the Horizon?}}
+\author{Relative Arbitrage Horizons}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.5pt,arc=2pt]
+\textbf{Summary.} Under compact state restrictions with convex characteristic fibers, existence of a no-arbitrage martingale witness is equivalent to a linear occupation-measure feasibility system, while infeasibility yields a separating polynomial generating a single long-only strong relative arbitrage. Exact thresholds follow for Herfindahl concentration bands ($h - \ell$), reciprocal weight caps ($(1/k - 1/d)\sin(\alpha_k)/\alpha_k$), terminal one-way movement caps ($3\sqrt{3}L^2/\pi$), and zero-horizon covariance sets ($\exists\, |q|=1$ with $\min_{a\in\mathcal{C}} q^\top a q > 0$). Full rank alone leaves $M_d$ unchanged, any eigenvalue ceiling $\rho < 1$ strictly lowers $M_d$, and physical-probability expectation caps can leave $M_d$ unchanged even when hard caps shorten it.
+\end{tcolorbox}
+
+\section{The Question}
+
+In Larsson and Ruf (2021), the unrestricted critical horizon on the $d$-asset simplex $\Delta_d$ under $A_t = \sum_{i=1}^d [\mu_i]_t \ge \eta t$ ($\eta > 0$) is $M_d / \eta$. Section~6 asks which additional observable restrictions on market weights, covariance structure, net movement, or physical-probability statistics strictly shorten the critical arbitrage horizon, and what the resulting sharp thresholds are. Throughout we normalize $\eta = 1$ (divide thresholds by $\eta$ in general).
+
+\section{Linear Characterization for Hard Restrictions}
+
+Work in intrinsic time $s \in [0, S]$ with observed state $y = (x, z)$, where $x \in \Delta_d$ denotes weights and $z$ stores a finite list of observable continuous finite-variation statistics. Fix compact endpoint sets $I, F$ and a compact graph $\mathcal{D} = \{(s, y, a, b) : y \in K_s,\; (a, b) \in C(s, y)\}$ with convex fibers $C(s, y)$. Define $\mathcal{L}^{a,b} p = p_s + b \cdot D_z p + \frac{1}{2}a : D_{xx}^2 p$.
+
+\begin{theorem}[Occupation-measure duality and polynomial separation]\label{thm:lp}
+The linear system over probabilities $\nu_0$ on $I$, $\nu_S$ on $F$, and nonnegative measures $m$ of mass $S$ on $\mathcal{D}$,
+\[
+\int p(S, y)\,d\nu_S - \int p(0, y)\,d\nu_0 - \int \mathcal{L}^{a,b} p\,dm = 0 \qquad \text{for every polynomial } p(s, x, z),
+\]
+is feasible if and only if a normalized martingale witness exists. If it is infeasible, some polynomial $p$ satisfies
+\[
+\delta = \min_F p(S, \cdot) - \max_I p(0, \cdot) - S \max_{\mathcal{D}} \mathcal{L}^{a,b} p > 0,
+\]
+and generates a single bounded, long-only, strong relative arbitrage in every admissible market.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Disintegrating $m = ds\,\nu_s(dy)\,\pi_{s,y}(da, db)$ and averaging $(a, b)$ conditionally preserves $\mathcal{D}$ by convexity of fibers; Trevisan's superposition principle (Theorem~2.5) recovers a continuous martingale witness with marginals $\nu_s$. Conversely, compactness and Hahn--Banach separation produce a polynomial $p$ with $\delta > 0$. Trading $h_t = D_x p(A_t, \mu_t, z_t)$ up to $\tau = \inf\{t : A_t \ge S\}$ yields raw gain $G_t = \int_0^{t\wedge\tau} h \cdot d\mu$ with $|G_t| \le B = 2\|p\|_\infty + S\|\mathcal{L}p\|_\infty$ and $G_T \ge \delta$ (including across flat clock intervals). Scaling by $0 < \lambda < 1/(1 + B + 2\|h\|_\infty)$ gives $V_t = 1 + \lambda G_t$ and strictly positive holdings $\theta_t = V_t\mathbf{1} + \lambda(h_t - (h_t \cdot \mu_t)\mathbf{1})$ with $V_T \ge 1 + \lambda\delta > 1$.
+\end{proof}
+
+\section{Concentration, Weight Caps, and Net Movement}
+
+\begin{theorem}[Sharp concentration, caps, and net movement]\label{thm:geom}
+For $d \ge 3$ and normalized clock $A_t \ge t$:
+\begin{enumerate}
+  \item \emph{Herfindahl band.} Under $\ell \le H(\mu_t) \le h$ ($H(x) = |x|^2$, $1/d \le \ell < h \le 1/2$), the sharp free-start horizon is $h - \ell$ (fixed start $x$: $h - H(x)$).
+  \item \emph{Weight ceilings.} For $K_m = \{x \in \Delta_d : \max_i x_i \le m\}$ ($1/d \le m < 1$) and $\delta = \min(1 - m, 1/2)$, $M(K_m) \le M_d - 4\delta^2(M_d - B^2) < M_d$ where $B = \sqrt{1/2 - 1/d}$. For reciprocal caps $m = 1/k$ ($1 \le k < d$),
+  \[
+  M(K_{1/k}) = \left(\frac{1}{k} - \frac{1}{d}\right)\frac{\sin\alpha_k}{\alpha_k}, \qquad \cos\alpha_k = 1 - \frac{d}{k(d - k)}.
+  \]
+  \item \emph{Net one-way movement.} Under $\frac{1}{2}\|\mu_T - \mu_0\|_1 \le L \le 1/3$ with free start, the sharp horizon is $3\sqrt{3}L^2/\pi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For~(1), exposure $-2\mu$ gives $V_t = 1 + A_t + H(\mu_0) - H(\mu_t)$ and nonnegative holdings $\theta_i(t) = A_t + H(\mu_0) + |\mu_t - e_i|^2$. For the matching martingale, while $H < 1/2$ the active face has $m \ge 3$ positive weights; running $dZ_s = (JZ_s/|Z_s|)\,dW_s$ in a two-plane of the face and restarting on the smaller face at each coordinate hit (at most $d - 2$ restarts) reaches $H = h$ at exact time $h - H(x)$.
+
+For~(2) and~(3), the balanced-polytope theorem (Draft~F, Theorem~9) bounds $M(K) \le e^2 + 2eC(\sin b)/b + C^2(\sin b \cos b)/b$ whenever $\sup_{x \in K} x \cdot n \le C\cos\psi(n) + e$, with equality for $K = \conv\{R a_i\}$ when nearest-neighbor tangents balance to zero. For $K_m$, $\cos\theta + \cos(2b - \theta) = 2\cos b\cos(b - \theta) \le 2\cos b$ gives $C = (1 - 2\delta)R$, $e = 2\delta B$, and $M_d - 4\delta^2(M_d - B^2)$. For $K_{1/k}$ and $L\conv\{e_i - e_j : i \ne j\}$, vertices have balanced nearest-neighbor tangents, yielding the exact formulas (attained for $L \le 1/3$ by a centered regular hexagon in a three-name face).
+\end{proof}
+
+\section{Covariance Dispersion and Physical Probabilities}
+
+\begin{theorem}[Covariance classification, eigenvalue ceiling, and expectations]\label{thm:cov}
+Work on the $(d - 1)$-dimensional tangent space $E$:
+\begin{enumerate}
+  \item \emph{Zero-horizon criterion.} For a compact convex set $\mathcal{C}$ of trace-one covariance shapes and a bounded closed state set $K$ containing an open ball, the horizon is zero if and only if some unit vector $q$ satisfies $\min_{a \in \mathcal{C}} q^\top a q > 0$.
+  \item \emph{Eigenvalue ceiling vs.\ full rank.} Full instantaneous rank without a uniform floor leaves $M_d$ unchanged. Under $a \le \rho I$ ($\rho < 1$),
+  \[
+  M_d(\rho) \le \frac{M_d}{1 + c^2 M_d} < M_d, \qquad c = \frac{(1 - \rho)^{3/2}}{\sqrt{6(1 + 2\rho)}}\frac{B - \sqrt{1/3 - 1/d}}{R}.
+  \]
+  \item \emph{Physical probabilities.} For $0 < S < M_d$, over markets without relative arbitrage through $T$, the closure of attainable expectations $\E_\Prob[f(Y)]$ of a bounded continuous path statistic is $\overline{\conv}\{f(\gamma) : \gamma \in \Gamma_S\}$, where $\Gamma_S = \{\gamma : v(\gamma_s) \ge S - s\}$. In particular, $\E_\Prob H(Y_{\alpha S}) \le h$ leaves the horizon at $M_d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+In~(1), the forward trade uses $1 - \exp(k(Z_t - Z_0) - k^2[Z]_t/2)$ for $Z = q \cdot \mu$ and $k > 2w/b_0$; the converse runs a Brownian integral on a fine mesh using a Borel choice of shape killing the current radial vector, yielding a limit with $|X_s|^2 = s$. In~(2), projecting $X - e_i$ off each edge direction over $[T - \delta, T]$ gives conditional variance $\ge (1 - \rho)\delta$ and fourth moment $\le (1 + 2\rho)\delta^2$, forcing $1 - X_i(T - \delta) - X_j(T - \delta) \ge (1 - \rho)^{3/2}\sqrt{\delta}/\sqrt{6(1 + 2\rho)}$; optimizing $T \le \delta + (1 - c\sqrt{\delta})^2 M_d$ at $\sqrt{\delta} = c M_d/(1 + c^2 M_d)$ yields the bound. In~(3), absence of arbitrage forces $Y \in \Gamma_S$ almost surely, while contracting any $\gamma \in \Gamma_S$ toward $u_d$, running isotropic Brownian motion up to exit/contact, pasting an optimal martingale, and tilting by an equivalent density achieves every point in the closure.
+\end{proof}
+
+\section{Lean 4 Formalization and Its Current Boundary}
+
+The Lean~4 module \texttt{lean/RelativeArbitrage/Q4.lean} builds with zero \texttt{sorry} (\texttt{lake build}) and machine-checks the algebraic and discrete cores of Question~4: long-only scaling in Theorem~\ref{thm:lp}, value and nonnegativity of the Herfindahl holdings in Theorem~\ref{thm:geom}(1), the support expansion $M_d - 4\delta^2(M_d - B^2)$ and reciprocal-cap radius/cosine identities in Theorem~\ref{thm:geom}(2), the quadratic optimization $M_d/(1 + c^2 M_d) < M_d$ in Theorem~\ref{thm:cov}(2), and the discrete squared-distance telescoping identity of Draft~F Section~13. Trevisan's superposition principle, weak compactness on path space, Brownian full-support measure tilting, and the balanced-polytope PDE comparison remain outside current Lean~4 / Mathlib libraries.
+
+\section*{References}
+\begin{itemize}
+  \item M. Larsson and J. Ruf (2021). \emph{Relative Arbitrage: Sharp Time Horizons and Motion by Curvature}. Mathematical Finance 31, 885--906 (arXiv:2003.13601v2).
+  \item D. Trevisan (2016). \emph{Well-posedness of multidimensional diffusion processes with weakly differentiable coefficients}. Electronic Journal of Probability 21, 1--41.
+  \item A. G. Bhatt and V. S. Borkar (1996). \emph{Occupation measures for controlled Markov processes}. Annals of Probability 24, 1531--1562.
+  \item E. R. Fernholz, I. Karatzas, and J. Ruf (2018). \emph{Volatility and Arbitrage}. Annals of Applied Probability 28, 378--417.
+  \item J.-H. Lai, M. Shkolnikov, and H. M. Soner (2025). \emph{Relative arbitrage problem under eigenvalue lower bounds}. arXiv:2512.17702.
+\end{itemize}
+
+\end{document}
