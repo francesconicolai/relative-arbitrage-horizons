@@ -15,6 +15,7 @@ venv/
 # Lean 4 / Lake
 .lake/
 lake-packages/
+lean/scratch/
 *.olean
 *.ilean
 *.c

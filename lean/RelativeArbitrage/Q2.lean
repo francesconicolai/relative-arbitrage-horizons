@@ -25,6 +25,13 @@ algebraic and geometric engines behind BOTH results of Question 2
    `P > 0` and `P - H/2 ≤ (P - H)/2 - (1/4) P q` imply `q ≤ -2`.
 9. `supersolution_center_hessian`: At the center, `S + (1/2) q r^2 ≤ S - r^2`
    for `r ≠ 0` implies `q ≤ -2`.
+10. `direct_ball_local_containment`: Local containment inequality `r - (r - P) q ≤ r`
+    for `P < r` and `q = 1 - n · u ≥ 0` (q2-result.md Section 4, Step 2).
+11. `direct_ball_speed_lt_one`: Squared-radius growth rate `2 r (-1/(2P)) (-1/c) = r/(cP) < 1`
+    under `P > 0`, `c > 1`, `P < r < c P` (q2-result.md Section 4, Step 2).
+12. `direct_ball_optional_sampling_contradiction`: Contradiction between `(1 - a) D ≤ eps`
+    and `1 ≤ (1/h + 4/delta^2) D` when `a < 1`, `h > 0`, `delta > 0`, `D ≥ 0`, and
+    `eps < (1 - a) / (1/h + 4/delta^2)` (q2-result.md Section 4, Step 2).
 -/
 
 namespace RelativeArbitrage.Q2
@@ -151,5 +158,71 @@ theorem supersolution_center_hessian (S q r : Rat)
   · exact h
   · have hpos : 0 < (r * r) * (q + 2) := Rat.mul_pos hr2 (by grind)
     grind
+
+/-! ### Theorem 2: Primary direct probabilistic upper bound (Step 2) -/
+
+/-- Local containment inequality at the minimizing contact time `s_*` (Step 2):
+    With `q = 1 - n · u ≥ 0` and ball radius `r > P`, we have `r - (r - P) q ≤ r`. -/
+theorem direct_ball_local_containment (r P q : Rat)
+    (hPr : P < r)
+    (hq : 0 ≤ q) :
+    r - (r - P) * q ≤ r := by
+  have hmul : 0 ≤ (r - P) * q := Rat.mul_nonneg (by grind) hq
+  grind
+
+/-- Enclosing-ball squared-radius growth rate at `(s_*, n)` (Step 2):
+    Under `P > 0`, `c > 1`, and `P < r < c P`, the time derivative
+    `∂_s B(s_*, n) = 2 r (-1/(2P)) (-1/c)` equals `r / (c P)` and is strictly less than `1`. -/
+theorem direct_ball_speed_lt_one (P c r : Rat)
+    (hP : 0 < P)
+    (hc : 1 < c)
+    (hPr : P < r)
+    (hrcP : r < c * P) :
+    2 * r * (-(1 / (2 * P))) * (-(1 / c)) = r / (c * P) ∧ r / (c * P) < 1 := by
+  have hcP : 0 < c * P := Rat.mul_pos (by grind) hP
+  refine ⟨by grind, ?_⟩
+  by_cases h : r / (c * P) < 1
+  · exact h
+  · have hcP_ne : c * P ≠ 0 := by grind
+    have hmul : 0 ≤ (r / (c * P) - 1) * (c * P) := Rat.mul_nonneg (by grind) (by grind)
+    have hid : (r / (c * P) - 1) * (c * P) = r - c * P := by grind
+    grind
+
+/-- Localized optional-sampling contradiction (Step 2):
+    For `a < 1`, `h > 0`, `delta > 0`, `D ≥ 0`, and `eps < (1 - a) / (1/h + 4/delta^2)`,
+    the optional-sampling upper bound `(1 - a) D ≤ eps` and the Markov lower bound
+    `1 ≤ (1/h + 4/delta^2) D` are mutually contradictory. -/
+theorem direct_ball_optional_sampling_contradiction (a h delta D eps : Rat)
+    (ha : a < 1)
+    (hh : 0 < h)
+    (hdelta : 0 < delta)
+    (hD : 0 ≤ D)
+    (heps : eps < (1 - a) / (1 / h + 4 / (delta * delta)))
+    (hupper : (1 - a) * D ≤ eps)
+    (hlower : 1 ≤ (1 / h + 4 / (delta * delta)) * D) :
+    False := by
+  have _ : 0 ≤ D := hD
+  have h1h : 0 < 1 / h := by
+    by_cases hpos : 0 < 1 / h
+    · exact hpos
+    · have hmul : 0 ≤ (-(1 / h)) * h := Rat.mul_nonneg (by grind) (by grind)
+      grind
+  have hdelta2 : 0 < delta * delta := Rat.mul_pos hdelta hdelta
+  have h4d2 : 0 < 4 / (delta * delta) := by
+    by_cases hpos : 0 < 4 / (delta * delta)
+    · exact hpos
+    · have hmul : 0 ≤ (-(4 / (delta * delta))) * (delta * delta) :=
+        Rat.mul_nonneg (by grind) (by grind)
+      grind
+  let M : Rat := 1 / h + 4 / (delta * delta)
+  have hM : 0 < M := by grind
+  have hM_ne : M ≠ 0 := by grind
+  have hstrict : 0 < ((1 - a) / M - (1 - a) * D) * M :=
+    Rat.mul_pos (by grind) hM
+  have hid : ((1 - a) / M - (1 - a) * D) * M = (1 - a) - (1 - a) * (M * D) := by grind
+  have hge : 0 ≤ (1 - a) * (M * D - 1) :=
+    Rat.mul_nonneg (by grind) (by grind)
+  have hid2 : (1 - a) * (M * D - 1) = (1 - a) * (M * D) - (1 - a) := by grind
+  grind
 
 end RelativeArbitrage.Q2
