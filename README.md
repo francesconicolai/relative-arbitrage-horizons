@@ -13,7 +13,6 @@ The first topic I chose is stochastic portfolio theory, a field I was only parti
 
 ## Open problems and proposed results
 
-Each question has its own subfolder holding the proposed result, Python verification (where applicable), links to Lean 4 formalization in `lean/`, and piece-by-piece explanations. All results below are proposed mathematical proofs from working drafts, subject to independent external peer review, with no claim of publication priority.
 
 | Folder | Question | Proposed result |
 | :--- | :--- | :--- |
