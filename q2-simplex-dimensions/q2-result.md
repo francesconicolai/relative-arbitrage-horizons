@@ -1,4 +1,6 @@
-# Question 2: How Fast Can You Beat a Market with Four or More Stocks?
+# How Fast Can You Beat a Volatile Market with Four or More Stocks?
+
+> **What this paper does.** In a sufficiently volatile market, how long must you wait before beating the market portfolio is guaranteed? Larsson and Ruf (2021) found the exact answer for three stocks (about $0.276$) and gave a simple upper bound ($1 - 1/d$) for larger markets, leaving four or more stocks open. We do two things. First, we prove an elementary bound that strictly beats $1 - 1/d$ in every dimension from four onward without using geometric PDEs (placing the four-stock threshold between $0.2757$ and $0.7413$). Second, by evolving a single two-dimensional curve-shortening profile between two vertices of the simplex, we derive a proposed exact formula for every number of stocks (giving about $0.3701$ for four stocks and rising smoothly toward $2/\pi \approx 0.6366$ in large markets). Because both sides of the equality proof rely on the same planar curve construction, the exact formula is the main claim to send to a geometric PDE specialist for external review.
 
 ## 1. The Question
 

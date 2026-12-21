@@ -21,15 +21,15 @@
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\conv}{\operatorname{conv}}
 
-\title{\textbf{Question 2: How Fast Can You Beat a Market with Four or More Stocks?}}
-\author{Relative Arbitrage Horizons}
+\title{\textbf{How Fast Can You Beat a Volatile Market with Four or More Stocks?}}
+\author{}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.5pt,arc=2pt]
-\textbf{Summary.} Let $M_d$ be the critical relative arbitrage horizon on the $d$-asset simplex under cumulative quadratic variation $A_t = \sum_{i=1}^d [\mu_i]_t \ge t$. First, an elementary polynomial test strictly improves on the quadratic bound $1 - 1/d$ in every dimension $d \ge 4$ without using geometric PDEs (giving $M_4 \in [0.2756644, 0.7412501]$). Second, evolving a single planar curve-shortening profile yields matching viscosity barriers and the proposed exact formula $M_d = \sqrt{1 - 2/d}/\arccos(-1/(d-1))$ for all $d \ge 3$ ($M_4 \approx 0.370090$, $M_d \uparrow 2/\pi$). Because both sides of the equality share the same geometric profile construction, the exact equality is the claim most in need of external review by a geometric PDE specialist.
+\textbf{What this paper does.} In a sufficiently volatile market, how long must you wait before beating the market portfolio is guaranteed? Larsson and Ruf (2021) found the exact answer for three stocks (about $0.276$) and gave a simple upper bound ($1 - 1/d$) for larger markets, leaving four or more stocks open. We do two things. First, we prove an elementary bound that strictly beats $1 - 1/d$ in every dimension from four onward without using geometric PDEs (placing the four-stock threshold between $0.2757$ and $0.7413$). Second, by evolving a single two-dimensional curve-shortening profile between two vertices of the simplex, we derive a proposed exact formula for every number of stocks (giving about $0.3701$ for four stocks and rising smoothly toward $2/\pi \approx 0.6366$ in large markets). Because both sides of the equality proof rely on the same planar curve construction, the exact formula is the main claim to send to a geometric PDE specialist for external review.
 \end{tcolorbox}
 
 \section{The Question}

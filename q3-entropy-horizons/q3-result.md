@@ -1,4 +1,6 @@
-# Question 3: What Changes If Volatility Is Measured by Shannon Entropy?
+# Relative Arbitrage Horizons Under Shannon Entropy Volatility
+
+> **What this paper does.** Smaller stocks move more in relative terms than giant stocks. Larsson and Ruf (2021) asked how the shortest guaranteed horizon to beat the market changes when volatility is measured by Shannon entropy (weighting each stock's variance inversely by its market share) rather than raw squared weight moves. We characterize the exact critical horizon in every dimension as the unique solution of a face-by-face geometric flow governed by the Fisher-Rao metric, and show that a simple binary splitting game (and finite polynomial tests) converges to it across all boundary faces. For three stocks, we shrink the classical interval $[0.4055, 1.0986]$ to $[0.5415, 0.9461]$ using a computer-verified polynomial certificate. For large markets, we prove that the gap between the exact horizon and the classical $\log d$ benchmark vanishes at rate roughly $1/\log d$.
 
 ## 1. The Question
 

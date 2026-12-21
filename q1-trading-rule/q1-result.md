@@ -1,4 +1,6 @@
-# Question 1: Can One Trading Rule Beat Every Volatile Three-Stock Market?
+# Beating Any Volatile Three-Stock Market with One Trading Rule
+
+> **What this paper does.** In a three-stock market that keeps moving, Larsson and Ruf (2021) showed you can always beat the market portfolio once the horizon passes about $0.276$, yet the single textbook strategy they wrote down works across all markets only above $2/3$. We close that gap. We construct one explicit, long-only trading rule that beats every sufficiently volatile three-stock market for any fixed deadline above $0.276$ (plus a second, independent existence proof via Brownian exit times that avoids nonlinear PDE regularity), prove that any rule ignoring past realized volatility fails below $2/3$, and show that no single rule can work for all deadlines at once without choosing the horizon in advance.
 
 ## 1. The Question
 

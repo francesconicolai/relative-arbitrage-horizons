@@ -1,4 +1,6 @@
-# Itkin (2026, Remark 4.3): Rank Portfolios with Endogenous Price Impact
+# Trading Small-Cap Rank Portfolios Under Endogenous Price Impact
+
+> **What this paper does.** A fund that buys the smallest stocks by market capitalization pushes those stocks' prices up, which can change which firms are small. In Itkin's (2026) price-impact model, standard rank-based strategies jump discontinuously whenever two stocks cross in size, breaking the self-financing condition. We resolve this by letting the fund split its holdings continuously across tied stocks through a convex projection paired with a scalar financing equation. We prove that the resulting holdings are continuous semimartingales, that classical collision local time cancels out of portfolio growth (leaving only impact-weighted variance earned while stocks are tied), and that observed prices stay positive for all inputs if and only if all stocks share the same impact decay rate. We also identify the continuum of small-impact smoothing limits and show in a two-stock round trip when dollar profits saturate and how positive accounting growth can coexist with a realized trading loss.
 
 ## 1. The Question
 

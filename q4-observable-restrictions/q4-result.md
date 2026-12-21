@@ -1,4 +1,6 @@
-# Question 4: Which Extra Market Constraints Shorten the Horizon?
+# Which Observable Market Constraints Shorten the Time to Beat the Market?
+
+> **What this paper does.** Standard relative-arbitrage horizons assume the market can move freely anywhere inside the simplex. Real markets often obey extra constraints on concentration, single-stock weights, covariance structure, or net weight movement. We build a general linear-programming test over occupation measures that decides, for any compact state and convex covariance constraint, whether a no-arbitrage market can survive through a given horizon; whenever it cannot, the test outputs a single long-only strategy that beats every admissible market. We then compute exact closed-form horizons for Herfindahl concentration bands, reciprocal weight caps, net one-way movement caps, and covariance-dispersion phase boundaries, and explain why a cap on *expected* concentration can leave the horizon unchanged even when a hard cap shortens it.
 
 ## 1. The Question
 

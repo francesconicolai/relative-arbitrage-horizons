@@ -23,15 +23,15 @@
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\dist}{\operatorname{dist}}
 
-\title{\textbf{Question 1: Can One Trading Rule Beat Every Volatile Three-Stock Market?}}
-\author{Relative Arbitrage Horizons}
+\title{\textbf{Beating Any Volatile Three-Stock Market with One Trading Rule}}
+\author{}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.5pt,arc=2pt]
-\textbf{Summary.} In a sufficiently volatile three-stock market with cumulative quadratic variation $A_t = \sum_{i=1}^3 [\mu_i]_t \ge t$, Larsson and Ruf (2021) proved that relative arbitrage exists in every market for $T > T_* = \sqrt{3}/(2\pi) \approx 0.2757$, while their static quadratic generator works across all markets only for $T > 2/3 \approx 0.6667$. In the gap $(T_*, 2/3]$, one single long-only strategy works for each prescribed deadline $T > T_*$ when it observes both current weights and cumulative realized volatility $A_t$. Any deterministic rule using only current weights and calendar time fails for $T \le 2/3$, and no single rule can work simultaneously for every $T > T_*$ without fixing a deadline in advance.
+\textbf{What this paper does.} In a three-stock market that keeps moving, Larsson and Ruf (2021) showed you can always beat the market portfolio once the horizon passes about $0.276$, yet the single textbook strategy they wrote down works across all markets only above $2/3$. We close that gap. We construct one explicit, long-only trading rule that beats every sufficiently volatile three-stock market for any fixed deadline above $0.276$ (plus a second, independent existence proof via Brownian exit times that avoids nonlinear PDE regularity), prove that any rule ignoring past realized volatility fails below $2/3$, and show that no single rule can work for all deadlines at once without choosing the horizon in advance.
 \end{tcolorbox}
 
 \section{The Question}
