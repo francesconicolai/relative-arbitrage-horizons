@@ -1,4 +1,4 @@
-"""SymPy and numerical checks for Draft E (Entropy horizons, Sections 9, 10, 16)."""
+"""SymPy and numerical checks for Question 3 (Draft E, Sections 9, 10, 16)."""
 
 import math
 import sympy as sp
@@ -106,7 +106,6 @@ def check_section_10_certificate() -> None:
     )
     assert sp.simplify(sp.diff(ft, t) / r_claimed - integrand_claimed) == 0
 
-    # Composite Simpson quadrature
     n_steps = 100000
     dt = (1 / 3) / n_steps
     f_num = sp.lambdify(t, integrand_claimed, "math")
