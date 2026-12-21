@@ -51,6 +51,12 @@ $$\frac{2\log 2 / e + o(1)}{\log d} \le \log d - T_d = O\!\left(\frac{(\log\log 
 
 **Proposed result.** Under constant positive diagonal linear impact with exponential decay, replacing the discontinuous rank gradient by its full supporting face leads to a convex projection and a locally $C^{1,1}$ scalar inversion that enforce exact self-financing. Holdings are continuous semimartingales, observed gap local time cancels, and the growth term equals $\frac{1}{2M}\sum_i D_i d[u_i]$. Global price positivity holds for all strictly positive inputs if and only if all decay rates agree. Smooth concave approximations converge before exit; for log-sum-exp smoothing with $\varepsilon/\delta \to \eta \in [0, \infty]$, reflection at ties produces a continuum of limiting wealths indexed by $\eta$. In a two-stock round trip with permanent impact, fundamental dollar profits saturate above a finite fund size, and positive accounting growth can coexist with a realized trading loss.
 
+## Reference papers
+
+- **E. R. Fernholz (2002).** *Stochastic Portfolio Theory*, Springer. Introduces the framework of market-weight portfolios, functionally generated strategies, rank-based portfolios, and relative arbitrage.
+- **M. Larsson and J. Ruf (2021).** *Relative Arbitrage: Sharp Time Horizons and Motion by Curvature*, *Mathematical Finance* 31, 885-906 ([arXiv:2003.13601v2](https://arxiv.org/abs/2003.13601v2)), together with the companion paper *Minimum curvature flow and martingale exit times* ([arXiv:2003.13611v2](https://arxiv.org/abs/2003.13611v2)). Establishes that the shortest horizon guaranteeing relative arbitrage in sufficiently volatile markets equals the longest deterministic time a unit-trace martingale can remain inside the simplex, links that value to minimum curvature flow, evaluates the three-stock case $M_3 = \sqrt{3}/(2\pi)$, and poses the four open questions in Section 6.
+- **D. Itkin (2026).** *Stochastic portfolio theory with price impact* ([arXiv:2506.07993v3](https://arxiv.org/abs/2506.07993v3)). Extends functionally generated portfolios to markets with endogenous linear price impact and exponential decay, derives the self-financing quadratic-variation correction for smooth generators, and highlights rank-based generation across collisions as an open difficulty in Remark 4.3.
+
 ## License
 
 Licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** (`LicenseRef-MITNC-1.0`, see [LICENSE](LICENSE)).
