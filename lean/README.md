@@ -13,7 +13,7 @@ lake build
 
 - [RelativeArbitrage/Q1.lean](RelativeArbitrage/Q1.lean) (compiled, zero `sorry`, 14 theorems): Formalizes the algebraic and discrete cores of **both** proofs of Question 1 Theorem 1 (Proof 1: curve-shortening exponential generator and Vovk adjacent-grid telescoping hedge; Proof 2: Brownian exit-time binary-tree midpoint convexity, second-difference Hessian lower bound, compensator nonnegativity, long-only holdings, and gain bound) plus the $T = 2/3$ vertex-tie sharpness of Theorem 2.
 - [RelativeArbitrage/Q2.lean](RelativeArbitrage/Q2.lean) (compiled, zero `sorry`, 9 theorems): Formalizes the algebraic and geometric cores of both Question 2 results (Theorem 1: exact rational tangent Hessian bound, strict improvement over $1 - 1/d$ for $d \ge 4$, and $d = 4$ enclosure; Theorem 2: $(R^2\sin\alpha)^2 = 1 - 2/d$, shared-ray tangent balance, Tso's curvature bound $Q_t \le Q^2(1 - ak/2)$, and supersolution Hessian cancellations).
-- `RelativeArbitrage/Q3.lean` (planned): Polynomial identities ($D$, $N$) and the 133-coefficient negativity check for $s^{15}C$.
+- [RelativeArbitrage/Q3.lean](RelativeArbitrage/Q3.lean) (compiled, zero `sorry`, 10 theorems): Formalizes the splitting-game $G_n$ cancellation (Section 6), Fisher-Rao correction zero-sum (Section 8), Section 10 tangency, $D$, branch ratio, and rational integrand identities, Section 16 quadrature normalization bounds, and Section 12 large-$d$ barrier inequalities.
 - `RelativeArbitrage/Q4.lean` (planned): Weight-ceiling cosine inequality (Theorem 3) and reciprocal-cap radius/angle formulas.
 - `RelativeArbitrage/RankImpact.lean` (planned): Two-asset clipping equivalence, discrete linear-book block execution (6.1), and piecewise-affine concavity of $f_y(d)$.
 
