@@ -13,7 +13,7 @@ With three stocks and cumulative quadratic variation $A_t = \sum_{i=1}^3 [\mu_i]
 2. **Obstruction below $2/3$ (Theorem 2):** Any deterministic rule depending only on current weights and calendar time fails to guarantee relative arbitrage across all markets for $T \le 2/3$.
 3. **Deadline dependence (Theorem 3):** No single rule can guarantee outperformance at every horizon $T > T_*$ simultaneously without fixing a deadline in advance.
 
-## Next steps
+## Verification and next steps
 
-- Lean 4 target: [../lean/](../lean/) (`VovkHedge.lean` for the discrete adjacent-grid telescoping bound).
+- Lean 4 formalization: [../lean/RelativeArbitrage/Q1.lean](../lean/RelativeArbitrage/Q1.lean) (builds with `lake build`, zero `sorry`).
 - Explanation: piece-by-piece study walkthrough in `explanation.md`.

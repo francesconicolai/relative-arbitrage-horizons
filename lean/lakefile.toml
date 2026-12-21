@@ -1,0 +1,6 @@
+name = "relative_arbitrage"
+version = "0.1.0"
+defaultTargets = ["RelativeArbitrage"]
+
+[[lean_lib]]
+name = "RelativeArbitrage"
