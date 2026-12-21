@@ -21,13 +21,13 @@ In Larsson and Ruf (2021), market-cap weights $\mu_t$ are continuous semimarting
 
 ### 2. How fast can you beat a market with four or more stocks? ([q2-simplex-dimensions/](q2-simplex-dimensions/))
 
-**Question.** Let $M_d$ be the shortest horizon above which every sufficiently volatile $d$-stock market admits relative arbitrage. Larsson and Ruf found the exact value for three stocks ($M_3 = \sqrt{3}/(2\pi) \approx 0.276$) and the elementary upper bound $1 - 1/d$ in general. What are sharper bounds, or the exact value, of $M_d$ when $d \ge 4$?
+**Question.** Let $M_d$ be the shortest horizon above which every sufficiently volatile $d$-stock market admits relative arbitrage. Larsson and Ruf found that $M_3 = \sqrt{3}/(2\pi)$. They also provide a simple upper bound that is not tight: $1 - 1/d$. They then ask if there are sharper bounds.
 
-**Proposed result.** We obtain both an elementary bound that strictly beats $1 - 1/d$ in every dimension $d \ge 4$ (placing $M_4$ in $[0.2757, 0.7413]$ without geometric PDEs) and a proposed exact formula for every $d \ge 3$,
+**Proposed result.** We start by obtaining a simple bound that beats $1 - 1/d$ in every dimension $d \ge 4$. We then propose an exact formula for every $d \ge 3$,
 
 $$M_d = \frac{\sqrt{1 - 2/d}}{\arccos(-1/(d-1))}.$$
 
-This recovers $M_3$, gives $M_4 \approx 0.3701$, and rises smoothly toward $2/\pi \approx 0.6366$ as the number of stocks grows. Because both sides of the equality proof rely on the same geometric curve construction, this exact formula is the claim we would send first to a geometric PDE specialist for external review.
+This recovers $M_3$, gives $M_4 \approx 0.3701$, and rises smoothly towards $2/\pi \approx 0.6366$ as the number of stocks goes to infinity. 
 
 ### 3. What changes if volatility is measured by Shannon entropy? ([q3-entropy-horizons/](q3-entropy-horizons/))
 
