@@ -1,17 +1,19 @@
-# Question 1: Universal Trading Rule and the Volatility Clock
+# Question 1: Can One Trading Rule Beat Every Market?
 
-## Question
+## Documents
 
-For three stocks in the closed simplex with cumulative quadratic variation $A_t = \sum_i [\mu_i]_t \ge t$, Larsson and Ruf (2021) showed that every admissible market admits relative arbitrage for $T > T_* = \sqrt{3}/(2\pi)$, while the static quadratic generator works across all markets only for $T > 2/3$. Can a single trading rule work across all admissible markets in the gap $(T_*, 2/3]$?
+- [q1-result.md](q1-result.md): Full Markdown statement of Question 1 and the three-part result with proof outlines.
+- [q1-result.pdf](q1-result.pdf) (source: [q1-result.tex](q1-result.tex)): Compiled PDF version.
 
-## Proposed result (Drafts A, B, C)
+## Summary
 
-1. **Positive construction for each fixed $T > T_*$:** Dilating the arrival-time function $u(x) = r^2 w(x/r)$ and setting $F(a, x) = 1 - \exp(-\lambda(u(x) + ca))$ yields a single predictable, long-only, self-financing strategy (both additively and multiplicatively) with a strictly positive deterministic gain margin in every admissible market. A separate Vovk-style pathwise game achieves the same threshold on individual continuous paths using adjacent displacement grids.
-2. **Obstruction for static and calendar-time rules:** For $0 < T \le 2/3$, no deterministic Borel exposure $h(t, X_t)$ guarantees relative arbitrage across all admissible markets. This rules out classical static generators $G(x)$, calendar-time generators $G(t, x)$, and nonsmooth supergradient rules. For positive multiplicative generation at $T = 2/3$, Draft B strengthens the obstruction to strictly interior markets.
-3. **No uniform rule across all horizons:** Draft C constructs a single admissible market (critical martingale up to $T_*$, followed by a Brownian taboo diffusion on the terminal open edge) in which no nonnegative self-financing strategy can maintain $V_t \ge V_0$ for all $t > T_*$ with strict gain.
+With three stocks and cumulative quadratic variation $A_t = \sum_{i=1}^3 [\mu_i]_t \ge t$, Larsson and Ruf (2021) proved that every sufficiently volatile market admits relative arbitrage above $T_* = \sqrt{3}/(2\pi) \approx 0.2757$, while their static quadratic generator works across all markets only above $2/3 \approx 0.6667$.
 
-## Contents
+1. **Positive result (Theorem 1):** For every fixed deadline $T > T_*$, one single long-only strategy beats every admissible market when it tracks both current weights $\mu_t$ and cumulative realized volatility $A_t$.
+2. **Obstruction below $2/3$ (Theorem 2):** Any deterministic rule depending only on current weights and calendar time fails to guarantee relative arbitrage across all markets for $T \le 2/3$.
+3. **Deadline dependence (Theorem 3):** No single rule can guarantee outperformance at every horizon $T > T_*$ simultaneously without fixing a deadline in advance.
 
-- Place Drafts A, B, and C PDFs here.
+## Next steps
+
 - Lean 4 target: [../lean/](../lean/) (`VovkHedge.lean` for the discrete adjacent-grid telescoping bound).
-- Explanation: add piece-by-piece walkthrough notes in `explanation.md`.
+- Explanation: piece-by-piece study walkthrough in `explanation.md`.
