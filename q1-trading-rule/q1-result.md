@@ -107,6 +107,44 @@ depending only on $(A_t, X_t)$.
 
 **Remark (Instantaneous volatility floor).** If every increment satisfies $dA_t \ge dt$ as measures, then $-F_a\,dt - \frac{1}{2}D_x^2 F : d[X] \ge F_a(dA - dt) \ge 0$, so the same function $F(t, X_t)$ works with calendar time $t$ in place of $A_t$.
 
+### Proof 2 (Independent existence proof via Brownian exit times, no PDE regularity)
+
+A second proof of Theorem 1 (Draft B, Section 9) avoids differentiating the curve-shortening arrival time $w(x)$ entirely and uses only the fact that no unit-trace martingale can remain inside $K$ through any time strictly above $T_{\ast}$.
+
+**Step 1 (Uniform exit probability).** Choose $r > 1$ and $S$ with $r^2 T_{\ast} < S < T$, and set $K' = rK$. No continuous unit-trace martingale can stay in $K'$ almost surely through $S$, because rescaling $X_{r^2 t}/r$ would stay in $K$ through $S/r^2 > T_{\ast}$. By Burkholder-Davis-Gundy fourth-moment tightness on $C([0, S], \mathbb{R}^2)$, there is a uniform constant $\delta > 0$ such that every unit-trace martingale started in $K'$ exits $K'$ by time $S$ with probability at least $\delta$.
+
+**Step 2 (Binary-tree exit function).** From $x \in K'$, run a 1D Brownian motion along any symmetric segment $[x - he, x + he] \subset K'$ until hitting either endpoint, then repeat or stop, forming a finite binary tree with leaf time $\tau$. For $a > 0$, define $p(x) = \inf \mathbb{E}_x[e^{-a\tau}]$ over all such trees. Continuing any tree after $\tau$ by an unrestricted line Brownian motion gives $\mathbb{P}(\tau \le S) \ge \delta$, so
+
+$$
+\delta e^{-aS} \le p(x) \le 1 \qquad (x \in K').
+$$
+
+Because the exit Laplace transform of a symmetric interval $[-h, h]$ is $1/\cosh(\sqrt{2a}\,h)$ with half mass at each endpoint, concatenating near-optimal subtrees yields
+
+$$
+p(x + he) + p(x - he) \ge 2\cosh(\sqrt{2a}\,h)\,p(x).
+$$
+
+Since $\cosh(\sqrt{2a}\,h) \ge 1 + a h^2$, this simultaneously proves that $p$ is midpoint convex (hence continuous and convex on the interior of $K'$) and satisfies the centered second-difference bound
+
+$$
+\frac{p(x + he) - 2p(x) + p(x - he)}{h^2} \ge 2a\,p(x).
+$$
+
+**Step 3 (Mollify and trade).** Convolve $p$ with a smooth probability kernel supported in a ball of radius less than $\frac{1}{2}\operatorname{dist}(K, \partial K')$. Centered differences commute with convolution, so sending $h \downarrow 0$ yields $D^2 p_\varepsilon \succeq 2a p_\varepsilon I$ on $K$, while preserving $\delta e^{-aS} \le p_\varepsilon \le 1$. Choosing $a > \log(1/\delta)/(T - S)$ and setting
+
+$$
+F(A, x) = 1 - \frac{1}{2} e^{-aA} p_\varepsilon(x)
+$$
+
+gives $F_A I + \frac{1}{2} D_x^2 F = \frac{1}{4} e^{-aA}(2a p_\varepsilon I - D^2 p_\varepsilon) \preceq 0$ (nonnegative compensator $\Gamma$), long-only holdings $\theta_i \ge 1/2 > 0$, and guaranteed terminal gain
+
+$$
+V_T - V_0 \ge \frac{1}{2}\bigl(\delta e^{-aS} - e^{-aT}\bigr) > 0.
+$$
+
+Proof 1 gives an explicit generator in terms of $w$, while Proof 2 provides an independent check that depends only on the nonexistence of a confined martingale above $T_{\ast}$ (at the cost of a nonconstructive $\delta$).
+
 ## 5. Theorem 2: Impossibility for Calendar-Time and Static Rules
 
 > **Theorem 2.** Fix $0 < T \le R^2 = 2/3$. Suppose a deterministic Borel field $h(t, x)$ is integrable against every sufficiently volatile three-stock market $X$ and satisfies $\int_0^T h(t, X_t) \cdot dX_t \ge 0$ almost surely in every such market. Then
@@ -145,7 +183,18 @@ For a general Borel field $h(t, x)$, universal integrability first implies local
 3. **Brownian taboo continuation.** Write $X_{T_{\ast}} = p + e Y_0$ on its unique open edge of length $\ell = \sqrt{2}$, and continue for $u \ge 0$ by $X_{T_{\ast} + u} = p + e Y_u$ where $dY_u = dB_u + \frac{h'(Y_u)}{h(Y_u)}\,du$ with $h(y) = \sin(\pi y/\ell)$ and $\kappa = \pi^2/(2\ell^2)$. Because $D_u = e^{-\kappa u} h(Y_0)/h(Y_u) > 0$ satisfies $dD_u = -D_u (h'/h)(Y_u)\,dB_u$, the process $Y$ never hits the endpoints $0$ or $\ell$, and $A_t = t$ holds forever.
 4. **Zero surplus.** Normalize $V_0 = 1$. Continuity and nonloss at all rational $t > T_{\ast}$ give $V_t \ge 1$ for all $t \ge T_{\ast}$. Because $X$ is a martingale on $[0, T_{\ast}]$, nonnegative wealth $V$ is a supermartingale on $[0, T_{\ast}]$, forcing $V_{T_{\ast}} = 1$ almost surely. On the edge, the nonnegative surplus $G_u = V_{T_{\ast} + u} - 1$ satisfies $d(D_u G_u) = D_u (J_u - G_u b(Y_u))\,dB_u$, a nonnegative local martingale starting at $0$. Hence $D_u G_u \equiv 0$, so $G_u \equiv 0$ and $V_t = V_0$ for all $t \ge T_{\ast}$.
 
-## 7. References
+## 7. Lean 4 Formalization and Its Current Boundary
+
+The Lean 4 module [../lean/RelativeArbitrage/Q1.lean](../lean/RelativeArbitrage/Q1.lean) builds with zero `sorry` (`lake build`) and machine-checks the finite-dimensional algebraic and discrete pathwise engines of **both** proofs of Theorem 1 plus the $T = 2/3$ sharpness of Theorem 2:
+
+1. **Shared geometry:** `self_financing_value` and `self_financing_increment`.
+2. **Proof 1 core:** `long_only_from_concavity`, `guaranteed_gain_lower_bound`, and Vovk's discrete pathwise hedge (`vovk_diff_increment`, `vovk_square_telescope`, `vovk_hedge_payoff`).
+3. **Proof 2 core:** `exit_midpoint_convexity`, `exit_second_diff_lower_bound`, `exit_tree_compensator_nonneg`, `exit_tree_long_only`, and `exit_tree_gain_lower_bound`.
+4. **Theorem 2 sharpness:** `quadratic_gain_at_vertex`, `quadratic_tie_at_two_thirds`, and `quadratic_loss_below_two_thirds`.
+
+Three analytical layers remain verified on paper because current Lean 4 / Mathlib libraries do not yet provide them out of the box: continuous-time stochastic calculus (Ito's formula for semimartingales, quadratic variation $[X]_t$, local times, reflected Brownian motion, Brownian taboo diffusions), geometric PDE interior regularity for curve-shortening flow ($w \in C(K) \cap C^3(D)$), and weak convergence / BDG tightness on continuous path space $C([0, S], \mathbb{R}^2)$.
+
+## 8. References
 
 - M. Larsson and J. Ruf (2021). *Relative Arbitrage: Sharp Time Horizons and Motion by Curvature*. *Mathematical Finance* 31, 885-906 (arXiv:2003.13601v2).
 - J. Ruf and K. Xie (2019). *Generalised Lyapunov functions and functionally generated trading strategies*. *Applied Mathematical Finance* 26, 293-327.

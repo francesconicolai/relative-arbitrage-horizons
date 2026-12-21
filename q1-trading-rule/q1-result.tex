@@ -117,6 +117,27 @@ To obtain one model-free predictable functional on paths, form for each $n \ge 1
 If every increment satisfies the stronger measure inequality $dA_t \ge dt$, then $-F_a\,dt - \frac{1}{2}D_x^2 F : d[X] \ge F_a(dA - dt) \ge 0$, so the same function $F(t, X_t)$ works with calendar time $t$ in place of $A_t$.
 \end{remark}
 
+\begin{proof}[Second proof of Theorem~\ref{thm:positive} (Brownian exit times, no PDE regularity)]
+An independent argument (Draft~B, Section~9) avoids differentiating the arrival time $w$ entirely and uses only the nonexistence of a confined unit-trace martingale above $T_*$.
+
+Choose $r > 1$ and $S$ with $r^2 T_* < S < T$, and set $K' = rK$. No continuous unit-trace martingale can remain in $K'$ almost surely through $S$, since rescaling $X_{r^2 t}/r$ would stay in $K$ through $S/r^2 > T_*$. By Burkholder--Davis--Gundy fourth-moment tightness on $C([0, S], \R^2)$, there is a uniform constant $\delta > 0$ such that every unit-trace martingale started in $K'$ exits $K'$ by $S$ with probability at least $\delta$.
+
+From $x \in K'$, run a 1D Brownian motion along any symmetric segment $[x - he, x + he] \subset K'$ until hitting either endpoint, then repeat or stop, forming a finite binary tree with leaf time $\tau$. For $a > 0$, define $p(x) = \inf \E_x[e^{-a\tau}]$ over all such trees. Continuing after $\tau$ by an unrestricted line Brownian motion yields $\Prob(\tau \le S) \ge \delta$, hence $\delta e^{-aS} \le p(x) \le 1$. Since the exit Laplace transform of $[-h, h]$ is $1/\cosh(\sqrt{2a}\,h)$ with half mass at each endpoint, concatenating near-optimal subtrees gives
+\[
+p(x + he) + p(x - he) \ge 2\cosh(\sqrt{2a}\,h)\,p(x) \ge 2(1 + a h^2)\,p(x).
+\]
+This implies that $p$ is midpoint convex (hence continuous and convex on the interior of $K'$) and satisfies $(p(x + he) - 2p(x) + p(x - he))/h^2 \ge 2a\,p(x)$.
+
+Convolving $p$ with a smooth probability kernel of radius less than $\frac{1}{2}\dist(K, \partial K')$ preserves centered differences, so sending $h \downarrow 0$ gives $D^2 p_\varepsilon \succeq 2a p_\varepsilon I$ on $K$ with $\delta e^{-aS} \le p_\varepsilon \le 1$. Choosing $a > \log(1/\delta)/(T - S)$ and setting
+\[
+F(A, x) = 1 - \frac{1}{2} e^{-aA} p_\varepsilon(x)
+\]
+gives $F_A I + \frac{1}{2} D_x^2 F = \frac{1}{4} e^{-aA}(2a p_\varepsilon I - D^2 p_\varepsilon) \preceq 0$ (nonnegative compensator $\Gamma$), long-only holdings $\theta_i \ge 1/2 > 0$, and guaranteed terminal gain
+\[
+V_T - V_0 \ge \frac{1}{2}\bigl(\delta e^{-aS} - e^{-aT}\bigr) > 0. \qedhere
+\]
+\end{proof}
+
 \section{Impossibility for Calendar-Time and Static Rules}
 
 \begin{theorem}[Obstruction below $2/3$]\label{thm:obstruction}
@@ -172,6 +193,12 @@ d(D_u G_u) = D_u\bigl(J_u - G_u b(Y_u)\bigr)\,dB_u.
 \]
 This nonnegative local martingale starts at $0$, so it vanishes identically. Since $D_u > 0$, we conclude $V_t = V_0$ for all $t \ge T_*$ almost surely.
 \end{proof}
+
+\section{Lean 4 Formalization and Its Current Boundary}
+
+The Lean~4 module \texttt{lean/RelativeArbitrage/Q1.lean} compiles with zero \texttt{sorry} (\texttt{lake build}) and machine-checks the finite-dimensional algebraic and discrete pathwise cores of both proofs of Theorem~\ref{thm:positive} (self-financing planar holdings, spatial concavity to long-only holdings, Vovk's adjacent-grid cancellation and square-identity telescoping hedge, and the binary-tree midpoint convexity, second-difference Hessian lower bound, compensator nonnegativity, long-only holdings, and gain bound) together with the $T = 2/3$ vertex-tie sharpness of Theorem~\ref{thm:obstruction}.
+
+Three analytical layers remain verified on paper because current Lean~4 / Mathlib libraries do not yet supply them as unified modules: continuous-time stochastic calculus (It\^o's formula for continuous semimartingales, quadratic variation $[X]_t$, local times, reflected Brownian motion, and Brownian taboo diffusions), geometric PDE interior regularity for curve-shortening flow ($w \in C(K) \cap C^3(D)$), and weak convergence with Burkholder--Davis--Gundy tightness on continuous path space $C([0, S], \R^2)$.
 
 \section*{References}
 \begin{itemize}

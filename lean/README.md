@@ -1,6 +1,6 @@
 # Lean 4 Verification
 
-This single Lake workspace (`leanprover/lean4:v4.37.1`, zero external dependencies) holds machine-checked Lean 4 formalizations of the algebraic and discrete pathwise cores for the five open problems.
+This single Lake workspace (`leanprover/lean4:v4.37.1`, zero external dependencies) holds machine-checked Lean 4 formalizations of the finite-dimensional algebraic, convex-analytic, and discrete pathwise cores for the five open problems.
 
 ## Build
 
@@ -11,8 +11,18 @@ lake build
 
 ## Modules
 
-- [RelativeArbitrage/Q1.lean](RelativeArbitrage/Q1.lean) (compiled, zero `sorry`): Self-financing planar holdings identities, long-only holdings from concavity, guaranteed gain lower bound, Vovk adjacent-grid squared-displacement difference identity, Vovk square-identity telescoping hedge, and static quadratic vertex-tie sharpness at $T = 2/3$.
+- [RelativeArbitrage/Q1.lean](RelativeArbitrage/Q1.lean) (compiled, zero `sorry`, 14 theorems): Formalizes the algebraic and discrete cores of **both** proofs of Question 1 Theorem 1 (Proof 1: curve-shortening exponential generator and Vovk adjacent-grid telescoping hedge; Proof 2: Brownian exit-time binary-tree midpoint convexity, second-difference Hessian lower bound, compensator nonnegativity, long-only holdings, and gain bound) plus the $T = 2/3$ vertex-tie sharpness of Theorem 2.
 - `RelativeArbitrage/Q2.lean` (planned): Independent $d \ge 4$ polynomial bound $W(x)$ and balanced-polytope tangent identities.
 - `RelativeArbitrage/Q3.lean` (planned): Polynomial identities ($D$, $N$) and the 133-coefficient negativity check for $s^{15}C$.
 - `RelativeArbitrage/Q4.lean` (planned): Weight-ceiling cosine inequality (Theorem 3) and reciprocal-cap radius/angle formulas.
 - `RelativeArbitrage/RankImpact.lean` (planned): Two-asset clipping equivalence, discrete linear-book block execution (6.1), and piecewise-affine concavity of $f_y(d)$.
+
+## Why some parts cannot be formalized in Lean 4 yet
+
+Lean 4 and Mathlib are strong for algebra, finite-dimensional inequalities, and discrete-time reasoning, while three analytical layers used in these papers are not yet available as mature Mathlib libraries:
+
+1. **Continuous-time stochastic calculus:** Full continuous semimartingale theory (Ito's formula for $C^2$ functions of semimartingales, quadratic variation $[X]_t$, Doob-Meyer decompositions, stochastic exponentials, local times, reflected Brownian motion, and Brownian taboo diffusions) is not yet available as a unified library in Mathlib.
+2. **Geometric PDE regularity and viscosity solutions:** Curve-shortening flow interior regularity ($w \in C(K) \cap C^3(D)$), arrival-time Hessian estimates, and Crandall-Ishii viscosity comparison are outside current Mathlib PDE infrastructure.
+3. **Weak convergence on continuous path space:** Prokhorov's theorem on $C([0, S], \mathbb{R}^d)$, Burkholder-Davis-Gundy fourth-moment tightness, and martingale-problem stability (used in Proof 2 of Question 1 to extract the uniform exit probability $\delta > 0$) are not yet packaged in Mathlib.
+
+Splitting each theorem cleanly into a **Lean-verified algebraic/discrete core** and a **paper-verified continuous-time/PDE layer** keeps the verification boundary explicit and lets us machine-check every sign, holding formula, and telescoping bound today.
