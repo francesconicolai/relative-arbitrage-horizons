@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\title{\textbf{Itkin (2026, Remark 4.3): Rank Portfolios with Endogenous Price Impact}}
+\author{Relative Arbitrage Horizons}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.5pt,arc=2pt]
+\textbf{Summary.} Under constant positive diagonal linear price impact with exponential decay, replacing the discontinuous bottom-rank gradient by its full supporting face yields a pathwise unique, continuous semimartingale, long-only self-financing strategy through multiple rank collisions. Observed gap local time cancels from portfolio growth, leaving $dc = d\Gamma = \frac{1}{2M}\sum_i D_i\,d[u_i]$. Observed prices stay positive for all positive inputs if and only if all decay rates agree. Smooth concave approximations converge before exit; in the joint small-impact and Gibbs-smoothing limit $\varepsilon/\delta \to \eta$, reflection at ties produces a continuum of limiting wealths. In a two-stock round trip with permanent impact, dollar profits saturate above a finite fund size and positive accounting growth can coexist with a realized trading loss.
+\end{tcolorbox}
+
+\section{The Question}
+
+In Itkin (2026, arXiv:2506.07993v3), fundamental capitalizations $X_i = N_i S_i$ are strictly positive continuous semimartingales, and observed capitalizations $Y_i = N_i P_i$ satisfy
+\[
+Y = X + D(q - b), \qquad db = \rho(q - b)\,dt, \qquad b_0 = q_0,
+\]
+with normalized holdings $q_i = Q_i/(aN_i)$, impact slopes $D = \diag(D_i)$ ($D_i = a\lambda_i N_i^2 > 0$), decay rates $\rho = \diag(\rho_i)$ ($\rho_i \ge 0$), $M = \mathbf{1}^\top Y$, and $\mu = Y/M$. Self-financing with no bank account requires
+\[
+d(q^\top Y) = q^\top dY + \frac{1}{2}\sum_{i=1}^n D_i\,d[q_i], \qquad dV = q^\top d\mu + \frac{1}{2M}\sum_{i=1}^n D_i\,d[q_i],
+\]
+where $V = q^\top \mu$. In Remark~4.3, Itkin notes that rank-based portfolio rules (such as the bottom-$m$ weight sum $G_k(\mu) = \min_{u \in K} u^\top \mu$ on $K = \{u \in [0, 1]^n : \mathbf{1}^\top u = m\}$, $m = n - k$) switch holdings discontinuously at rank collisions, breaking the continuous semimartingale financing condition. How should the bottom-rank generator trade through collisions under endogenous price impact, and what happens to local time, smooth approximations, and trading capacity?
+
+\section{Master Equation, Continuous Holdings, and Positivity}
+
+By Lemma~1.1, self-financing is equivalent to $U = q^\top X + \frac{1}{2}\|q - b\|_D^2$, $dU = q^\top dX - (q - b)^\top D\,db$, $U_0 = C_0 = \mathbf{1}^\top X_0$. Define the convex projection value function
+\[
+F(c, x, b) = \min_{v \in K}\left\{x^\top(c\mathbf{1} + v) + \frac{1}{2}\|c\mathbf{1} + v - b\|_D^2\right\}, \qquad u(c, x, b) = \proj_K^D(b - c\mathbf{1} - D^{-1}x),
+\]
+with $q = c\mathbf{1} + u$ and $y = x + D(q - b)$. Its envelope derivatives are $F_x = q$, $F_b = -D(q - b)$, and $F_c = M > 0$.
+
+\begin{theorem}[Endogenous rank generation and positivity boundary]\label{thm:master}
+For every initial split $u_0 \in \arg\min_{u \in K} u^\top X_0$, there is a pathwise unique adapted strong solution up to the first loss of price positivity. The processes $q, j, Y, V$ are continuous semimartingales, holdings are long-only, and
+\[
+V_t = 1 + G(\mu_t) - G(\mu_0) + \Gamma_t, \qquad c_t = c_0 + \Gamma_t, \qquad dG(\mu) = u^\top d\mu, \qquad d\Gamma = \frac{1}{2M}\sum_{i=1}^n D_i\,d[u_i] \ge 0.
+\]
+On the fractional set $A = \{i : 0 < u_i < 1\}$, with $E_A = D^{1/2}\{v : \mathbf{1}^\top v = 0,\; v_{A^c} = 0\}$, orthogonal projector $\Pi_A$, and $Z^* = D^{-1/2} X$,
+\begin{align*}
+D^{1/2} dq^m &= -\Pi_A\,d(Z^*)^m, \qquad D^{-1/2} dY^m = (I - \Pi_A)\,d(Z^*)^m, \\
+2M\,d\Gamma &= \frac{1}{\sum_{i \in A} D_i^{-1}}\sum_{\substack{i < j \\ i, j \in A}} \frac{d[X_i - X_j]}{D_i D_j}.
+\end{align*}
+Moreover, constant-exposure rank generation preserves strictly positive observed prices for every strictly positive input if and only if all decay rates agree ($\min_i Y_i \ge \min_i X_i$); for any $\rho_i < \rho_j$, a deterministic finite-variation path reaches a zero observed capitalization.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Since $F$ is locally $C^{1,1}$ with $F_c = M > 0$, the implicit function theorem yields a locally $C^{1,1}$ inverse $c = \chi(U, X, b)$. Substituting into the locally Lipschitz SDE for $(U, b)$ produces a unique strong solution up to exit. Applying the $C^{1,1}$ chain rule to $U = F(c, X, b)$ gives $M\,dc^m = 0$, so $c$ has finite variation. Because $u_i = \clip((h - X_i)/D_i + b_i - c, 0, 1)$ is continuous piecewise affine in $(c, X, b)$, $q$ is a continuous semimartingale. Off $\{Y_i = Y_{(k+1)}\}$, $u_i$ is locally constant ($0$ or $1$), so $\sum Y_i\,du_i = 0$ and $\sum d[Y_i, u_i] = 0$ by occupation, proving $dG(\mu) = u^\top d\mu$ and the orthogonal decomposition on $A$. For common decay, $b = \bar{c}\mathbf{1} + \bar{u}$ ($\bar{c} \le c$, $\bar{u} \in K$) ensures some $i \in \arg\min Y$ has $u_i \ge \bar{u}_i$, hence $\min Y \ge \min X$. For $\rho_i < \rho_j$, switching a unit from $i$ to $j$ while tied and waiting $s > 0$ gives $v_i + v_j = e^{-\rho_i s} + 1 - e^{-\rho_j s} > 1$, allowing a rescaled allocation $u_l < v_l$ on the tied block that keeps $X_l > 0$ as the tied observed level hits $0$.
+\end{proof}
+
+\section{Smooth Approximations, Round-Trip Payoff, and Capacity}
+
+\begin{theorem}[Smoothing limits, round-trip saturation, and optimal exposure]\label{thm:cap}
+\begin{enumerate}
+  \item \emph{Smooth approximations and joint limits.} Smooth concave approximations $G_e \to G$ uniformly with consistent initialization converge locally ucp before exit. For log-sum-exp smoothing $G_\varepsilon$ at fixed impact, $\Gamma_{\mathrm{curv}}^\varepsilon \to 0$ and $\Gamma_{\mathrm{imp}}^\varepsilon \to \Gamma$. As $\delta, \varepsilon \downarrow 0$ with $\varepsilon/\delta \to \eta \in [0, \infty]$, reflection at ties yields a continuum of limiting wealths $V^\eta = 1 + \int u_\eta^\top d\nu$; under drift neutrality wealth commutes while local time splits with impact fraction $I(\eta) = \int_0^1 \frac{1 - u^2}{1 - u^2 + 2\eta C}\,du$.
+  \item \emph{Two-stock round-trip payoff.} In a symmetric permanent-impact market ($D = dI$, $d = a\ell$, $C$ constant, $l = dr_*$) entering and exiting at the market portfolio, $M^2 = C^2 + 4d(U - C) + R^2 - (R + d\theta)^2$ and
+  \[
+  w(V_{\mathrm{end}} - 1) = \frac{C}{2\ell}\left(\sqrt{C^2 + K_l} - C\right), \qquad K_l = F_l(R_s) - F_l(R_t) + \int_s^t 1_{\{|R| < l\}}\,d[R],
+  \]
+  which saturates once $w \ge C\sup_{[s,t]}|R|/(\ell r_*)$. If $R$ is a bounded martingale, $\E(V_{\mathrm{end}} - 1) = -(d/C)\E[(V_{\mathrm{end}} - 1)^2] \le 0$.
+  \item \emph{Optimal exposure and dollar capacity.} Under $dR = -\kappa R\,dt + \sigma\Pi\,dB$ stopped at $\max_i |R_i| = r$, maximizing $\E[Z_T - \gamma[Z]_T/2]$ over rank-monotone observed holdings gives $v^* = \proj_{K_0}(-pR)$, $p = \min\{\kappa/(\gamma\sigma^2), 1/d\}$. The full rule is optimal if and only if $\gamma\sigma^2 \le \kappa d$, and expected excess cash is concave and saturates at $d_* = r/\min(\alpha, 1 - \alpha)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Formalization and Its Current Boundary}
+
+The Lean~4 module \texttt{lean/RelativeArbitrage/RankImpact.lean} builds with zero \texttt{sorry} (\texttt{lake build}) and machine-checks eight core algebraic and discrete theorems: two-asset clipping optimality (Section~2), the two-asset orthogonal-projector pair-sum identity (3.4), the discrete linear-book block execution identity (6.1), the round-trip $M^2$ expansion and martingale financing drag (Theorem~\ref{thm:cap}(2)), the cash-settlement and OU financing identities (Theorem~\ref{thm:cap}(3)), and free-set slope monotonicity $-\alpha \le h' \le 1 - \alpha$ (Proposition~7.2). Continuous-time SDE stability, $C^{1,1}$ mollified It\^o calculus and occupation-density local-time cancellation, Gibbs Hessian convergence, and ucp joint limits remain outside current Lean~4 / Mathlib libraries (with numerical checks for Example~4.3 and Proposition~7.2 in \texttt{verify.py}).
+
+\section*{References}
+\begin{itemize}
+  \item D. Itkin (2026). \emph{Stochastic portfolio theory with price impact}. arXiv:2506.07993v3.
+  \item R. Fernholz (2001). \emph{Equity portfolios generated by functions of ranked market weights}. Finance and Stochastics 5, 469--486.
+  \item A. D. Banner and R. Ghomrasni (2008). \emph{Local times of ranked continuous semimartingales}. Stochastic Processes and their Applications 118, 1244--1253.
+  \item I. Karatzas and J. Ruf (2017). \emph{Trading strategies generated by Lyapunov functions}. Finance and Stochastics 21, 753--787.
+  \item M. E. Sander, J. Puigcerver, J. Djolonga, G. Peyre, and M. Blondel (2023). \emph{Fast, differentiable and sparse top-k: a convex analysis perspective}. PMLR 202, 29919--29936.
+\end{itemize}
+
+\end{document}
