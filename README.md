@@ -15,7 +15,7 @@ In Larsson and Ruf (2021), market-cap weights $\mu_t$ are continuous semimarting
 
 ### 1. Can one trading rule beat every market? ([q1-trading-rule/](q1-trading-rule/))
 
-**Question.** With three stocks, Larsson and Ruf prove that every sufficiently volatile market admits relative arbitrage once the horizon exceeds $T_* = \sqrt{3}/(2\pi) \approx 0.276$. However, the strategy they construct works across all markets only above $T = 2/3 \approx 0.667$. Between those two numbers, does a single trading rule exist that beats every admissible market, and what information does it need?
+**Question.** With three stocks, Larsson and Ruf prove that every sufficiently volatile market admits relative arbitrage once the horizon exceeds $T_* = \sqrt{3}/(2\pi) \approx 0.276$. However, the strategy they construct works across all markets only above $T = 2/3 \approx 0.667$. Does a single trading rule exist in this interval that beats every admissible market? What information does it need?
 
 **Proposed result.** We obtain the rule. Let's start by fixing a deadline $T > T_*$. Then we show that there is a single long-only strategy that beats every admissible market  by a guaranteed positive margin. The strategy uses information about current weights and cumulative realized volatility $A_t$. Knowing only today's weights and the calendar date is not enough below $T=2/3$. Second key result is that the strategy is conditional on having chosen a deadline $T$ in advance, while no single rule can guarantee outperformance at every horizon $T > T_*$ at once.
 
