@@ -1,8 +1,8 @@
 ## Philosophy
 
-Training to run a sub-30:00 10k requires running intervals at 2:50/km. In my experience, you learn a topic much better once you try to push a boundary. The goal of this repository is to do the same with a subject that was slightly beyond my knowledge and see what we can learn by directly attacking open research problems.
+Training to run a sub-30:00 10k requires running intervals at 2:50/km. Similarly, in my experience, you learn a topic much better once you try to push the knowledge boundary a little bit. The goal of this repository is to do the same with a subject that was slightly beyond my knowledge and see what we can learn by directly attacking open research problems.
 
-The first topic I chose is stochastic portfolio theory, a field I was only partially familiar with and always wanted to understand at a deeper level. Rather than starting with a standard reference textbook (e.g., Fernholz 2002, *Stochastic Portfolio Theory*), I decided to start immediately from the research frontier. I follow four steps:
+The first topic I chose is stochastic portfolio theory (SPT), a field I was only partially familiar with and always wanted to understand at a deeper level. Rather than starting with a standard reference textbook (e.g., Fernholz 2002, *Stochastic Portfolio Theory*), I decided to start immediately from the research frontier. I follow four steps:
 
 1. **Choose open problems** from the literature. I start from the four open questions in Larsson and Ruf (2021, Section 6), simply because they are clearly stated in a research paper. After learning from them, I added an open question from Itkin (2026, Remark 4.3) on rank-based portfolio generation in a market with endogenous price impact.
 2. **Generate and audit candidate proofs** with LLMs. This is probably the most important, yet least instructive, step. I see it as akin to running a regression in R after choosing the specification. The LLM can almost autonomously produce semi-convincing answers.
