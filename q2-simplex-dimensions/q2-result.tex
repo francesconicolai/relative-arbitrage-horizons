@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+
+\title{\textbf{Question 2: How Fast Can You Beat a Market with Four or More Stocks?}}
+\author{Relative Arbitrage Horizons}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.5pt,arc=2pt]
+\textbf{Summary.} Let $M_d$ be the critical relative arbitrage horizon on the $d$-asset simplex under cumulative quadratic variation $A_t = \sum_{i=1}^d [\mu_i]_t \ge t$. First, an elementary polynomial test strictly improves on the quadratic bound $1 - 1/d$ in every dimension $d \ge 4$ without using geometric PDEs (giving $M_4 \in [0.2756644, 0.7412501]$). Second, evolving a single planar curve-shortening profile yields matching viscosity barriers and the proposed exact formula $M_d = \sqrt{1 - 2/d}/\arccos(-1/(d-1))$ for all $d \ge 3$ ($M_4 \approx 0.370090$, $M_d \uparrow 2/\pi$). Because both sides of the equality share the same geometric profile construction, the exact equality is the claim most in need of external review by a geometric PDE specialist.
+\end{tcolorbox}
+
+\section{The Question}
+
+Consider a frictionless $d$-stock market ($d \ge 3$) whose market-cap weights $\mu_t$ form a continuous semimartingale in the closed simplex $\Delta_d = \{x \in [0, 1]^d : \sum_{i=1}^d x_i = 1\}$, with cumulative quadratic variation $A_t = \sum_{i=1}^d [\mu_i]_t \ge t$ for all $t \ge 0$. Define the critical relative arbitrage horizon $M_d$ as the infimum of horizons $T > 0$ such that every sufficiently volatile $d$-stock market admits relative arbitrage over $[0, T]$.
+
+By Larsson and Ruf (2021, Theorems~3.1 and~5.1) and their companion paper, $M_d$ equals the longest deterministic time a unit-trace continuous martingale can remain inside $\Delta_d$:
+\[
+v(x) = \sup\bigl\{s \ge 0 : X_0 = x,\; X_r \in \Delta_d,\; \tr[X]_r = r \text{ for } 0 \le r \le s\bigr\}, \qquad M_d = \max_{x \in \Delta_d} v(x) = v(u_d),
+\]
+where $u_d = (1/d, \dots, 1/d)$. Larsson and Ruf evaluated $M_3 = \sqrt{3}/(2\pi) \approx 0.2757$ and proved $M_d \le 1 - 1/d$. Section~6 of Larsson and Ruf (2021) asks for quantitative bounds (or the exact value) of $M_d$ for $d \ge 4$.
+
+\section{Independent Elementary Bounds (PDE-Free)}
+
+\begin{theorem}[Elementary bounds for $d \ge 4$]\label{thm:elem}
+For every $d \ge 4$,
+\[
+\max\left\{M_3,\; \frac{1}{2} - \frac{1}{d}\right\} \le M_d \le \frac{203}{200}\left(1 - \frac{1}{d}\right) - \frac{1}{50}\left(1 - d^{-11}\right) < 1 - \frac{1}{d}.
+\]
+In particular, $M_4 \in [0.2756644, 0.7412501]$ independently of any geometric PDE construction.
+\end{theorem}
+
+\begin{proof}
+Restricting to a three-stock face gives $M_d \ge M_3$, while the restarting planar-rotation martingale inside the Herfindahl level $C = 1/2$ gives $M_d \ge \frac{1}{2} - \frac{1}{d}$.
+
+For the upper bound, set $a = 203/200$ and define on $\Delta_d$
+\[
+W(x) = a\left(1 - \sum_{i=1}^d x_i^2\right) - \frac{1}{50}\left(1 - \sum_{i=1}^d x_i^{12}\right).
+\]
+Since $1 - x^{11} \le 11(1 - x)$ on $[0, 1]$, we have $W(x) \ge (a - 11/50)(1 - \sum x_i^2) \ge 0$. Take any unit tangent $q$ ($\sum q_i = 0$, $\sum q_i^2 = 1$) with $DW(x) \cdot q = 0$, and put $b_i = -D_i W(x)/2 = a x_i - \frac{3}{25} x_i^{11}$. Then $\frac{179}{200} x_i \le b_i \le a x_i$. If $t = x_1 = \max_i x_i > 1/2$, orthogonality gives $|q_1| \le \frac{203}{179}\frac{1 - t}{t}$, while $x_i \le 1 - t < 1/2$ for $i \ge 2$. Since $t^8(1 - t)^2$ is maximized at $t = 4/5$,
+\[
+\sum_{i=1}^d x_i^{10} q_i^2 \le \left(\frac{203}{179}\right)^2 \left(\frac{4}{5}\right)^8 \left(\frac{1}{5}\right)^2 + 2^{-10} < 0.00961.
+\]
+When $t \le 1/2$, the bound $2^{-10}$ alone suffices. Hence on every unit tangent $q \perp DW(x)$,
+\[
+D^2 W(x)[q, q] = -2a + \frac{132}{50}\sum_{i=1}^d x_i^{10} q_i^2 \le -\frac{406}{200} + \frac{132}{50}(0.00961) < -2.
+\]
+By compactness, $D^2 W - K\,DW \otimes DW + 2I \prec 0$ on all unit tangents for large $K > 0$. By It\^o's formula, $1 - \exp(-K(W(X_s) + s))$ is a supermartingale on any normalized unit-trace martingale $X$ from $u_d$. Since $W \ge 0$, any deterministic lifetime $L$ satisfies $1 - e^{-KL} \le 1 - e^{-KW(u_d)}$, hence $L \le W(u_d)$.
+\end{proof}
+
+\section{Proposed Exact Formula in Every Dimension}
+
+Center the simplex at $u_d$ in $E = \mathbf{1}^\perp \subset \R^d$, with vertices $v_i = e_i - u_d$, radius $R = |v_i| = \sqrt{1 - 1/d}$, unit rays $a_i = v_i / R$, and mutual angle $\alpha = 2b = \arccos(-1/(d-1))$ ($\pi/4 < b \le \pi/3$). The value function $v$ solves the minimum curvature PDE
+\[
+F(Dv, D^2 v) = 1, \qquad F(p, M) = -\frac{1}{2}\max_{|e|=1,\, e \perp p} e^\top M e,
+\]
+with envelopes at $p = 0$ given by $F_*(0, M) = -\lambda_1(M)/2$ and $F^*(0, M) = -\lambda_2(M)/2$ (for eigenvalues $\lambda_1 \ge \lambda_2 \ge \cdots$).
+
+\begin{theorem}[Proposed exact simplex horizon]\label{thm:exact}
+For every $d \ge 3$,
+\[
+M_d = R^2 \frac{\sin \alpha}{\alpha} = \frac{\sqrt{1 - 2/d}}{\arccos(-1/(d-1))}.
+\]
+Every horizon $T > M_d$ forces relative arbitrage, while an optimal martingale from $u_d$ rules out relative arbitrage through $M_d$ (including equality).
+\end{theorem}
+
+\begin{proof}[Proof outline]
+\emph{Step 1 (Half-sector evolution to extinction).} In each vertex-pair triangle $P_{ij} = \conv\{0, v_i, v_j\}$, the support profile of the two vertices on $[0, b]$ is $h_\triangle(\theta) = R\cos\theta$. Approximate $R\sin b\,\delta_b$ by smooth positive nondecreasing densities $\rho_\ell$ on $[0, b]$ and solve $h_\ell'' + h_\ell = \rho_\ell$ with Neumann data $h_\ell'(0) = h_\ell'(b) = 0$ via the positive Green kernel
+\[
+G(\theta, s) = \frac{\cos(\min\{\theta, s\})\cos(b - \max\{\theta, s\})}{\sin b}.
+\]
+Scale $h_\ell$ slightly down to $h_\ell^- < h_\triangle$ and slightly up to $h_\ell^+ > h_\triangle$. Evolving either smooth profile on the reflected circle of period $2b$ by
+\[
+\rho = h + h'', \qquad k = \frac{1}{\rho}, \qquad h_t = -\frac{k}{2}, \qquad k_t = \frac{1}{2}k^2(k'' + k)
+\]
+preserves $k' \le 0$ ($\rho' \ge 0$) and $h' \le 0$ (by the Dirichlet Poincar\'e eigenvalue $(\pi/b)^2 > 1$). The half-sector area $A(t) = \frac{1}{2}\int_0^b h\rho\,d\theta$ satisfies $A'(t) = -b/2$, giving extinction time $S = 2A(0)/b$ and $h(b, t)^2 \le S - t \le h(0, t)^2$. Before $S$, $h \ge 2a > 0$; at a spatial maximum of $Q = k/(h - a)$, $Q_t \le Q^2(1 - ak/2)$ bounds $k$. Maximum principles on $k'' \pm B(k')^2$ and induction bound all higher derivatives, proving smooth existence up to $S$.
+
+\emph{Step 2 (Lower bound).} Place the reflected evolving arc $Y(\theta, t) = h n + h' q$ inside each of the $\binom{d}{2}$ triangles $P_{ij}$, and set $L_\ell$ equal to the arrival time $t$ on each swept region and $0$ elsewhere. Away from rays and the origin, $D^2 f[q, q] = -2$ along the arc tangent $q$. At a shared ray $x = r a_i$, the $d - 1$ incoming tangent directions $q_{ij} = (a_j - \cos\alpha\,a_i)/\sin\alpha$ satisfy $\sum_{j \ne i} q_{ij} = 0$, forcing $D\phi \cdot q_{ij} = 0$ and $D^2\phi[q_{ij}, q_{ij}] \ge -2$ for any upper test $\phi$. At $0$, $L_\ell(r a_i) \ge S_\ell^- - r^2$ gives $\lambda_1(D^2\phi(0)) \ge -2$. Comparison gives $S_\ell^- \le v(0)$. (Alternatively, Draft~F Section~17 obtains a martingale witness directly by polynomial separation on the time-reversed moving arcs.)
+
+\emph{Step 3 (Upper bound).} Using $h_\ell^+$, define $\psi(n) = \min\{b, \min_i \arccos(n \cdot a_i)\}$, $H(n, t) = h(\psi(n), t)$, $P(n, t) = \rho(\psi(n), t)$ on the unit sphere of $E$, and
+\[
+W_\ell(x) = \max\bigl\{t \in [0, S_\ell^+] : x \cdot n \le H(n, t) \text{ for all } |n| = 1\bigr\}.
+\]
+Inside each disjoint open cap of radius $b$, the transverse curvature radius satisfies
+\[
+h + h'\cot\theta = \frac{1}{\sin\theta}\int_0^\theta \rho(s, t)\cos s\,ds \le \rho(\theta, t).
+\]
+At cap junctions ($\psi = b$), $h'(b, t) = 0$, $h''(b, t) = \rho(b, t) - h(b, t) \ge 0$, and $\psi$ is $1$-Lipschitz, so $H(n_s, t) \le H(n, t) + s D_e H + \frac{1}{2}(P - H)s^2 + o(s^2)$ holds everywhere. For any lower test $\phi$ touching $W_\ell$ at $x \ne 0$ with active normal $n$, testing $y \cdot m \le H(m, \phi(y))$ at $y = x + Pse$, $m = n_s$ yields $P - H/2 \le \frac{1}{2}(P - H) - \frac{1}{4}P D^2\phi[e, e]$, hence $D^2\phi[e, e] \le -2$ for every $e \perp n$. At $x = 0$, every two-plane contains a unit vector $e$ outside all open caps (since $S^1$ is connected and cannot lie inside one cap of radius $b < \pi/2$), where $W_\ell(re) \le S_\ell^+ - r^2$ forces $\lambda_2(D^2\phi(0)) \le -2$. Comparison yields $v \le W_\ell$, hence $M_d \le S_\ell^+$.
+
+\emph{Step 4 (Matching limits and asymptotics).} Sending $\ell \to \infty$ gives the common limit $R^2 \sin b \cos b / b = R^2 \sin\alpha/\alpha = \sqrt{1 - 2/d}/\arccos(-1/(d-1))$. With $a = 2/\pi$,
+\[
+M_d = a - a(1 + a)d^{-1} + a\left(a^2 - \frac{1}{2}\right)d^{-2} + O(d^{-3}) \uparrow \frac{2}{\pi}.
+\]
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Assets $d$ & Lower enclosure & Upper enclosure \\
+\midrule
+3 & 0.275664447710896 & 0.275664447710897 \\
+4 & 0.370090275711286 & 0.370090275711287 \\
+5 & 0.424791125323185 & 0.424791125323186 \\
+10 & 0.531720668180373 & 0.531720668180374 \\
+100 & 0.626194606690637 & 0.626194606690638 \\
+$\infty$ & 0.636619772367581 & 0.636619772367582 \\
+\bottomrule
+\end{tabular}
+\caption{Selected rational enclosures for the exact formula $M_d$ (verified in \texttt{verify.py}).}
+\end{table}
+
+\section{Lean 4 Formalization and Its Current Boundary}
+
+The Lean~4 module \texttt{lean/RelativeArbitrage/Q2.lean} builds with zero \texttt{sorry} (\texttt{lake build}) and machine-checks the algebraic and geometric cores of both Theorem~\ref{thm:elem} (exact rational tangent Hessian bound, strict improvement over $1 - 1/d$ for $d \ge 4$, and the $d = 4$ upper enclosure) and Theorem~\ref{thm:exact} (the exact numerator identity $(R^2\sin\alpha)^2 = 1 - 2/d$, shared-ray tangent balance, Tso's curvature identity $Q_t \le Q^2(1 - ak/2)$, the supersolution quadratic cancellation $D^2\phi[e,e] \le -2$, and the center Hessian bound).
+
+Three analytical layers remain verified on paper because current Lean~4 / Mathlib libraries do not yet supply them as unified modules: quasilinear parabolic PDE continuation up to extinction on $S^1$, viscosity comparison (Crandall--Ishii theorem of sums) for degenerate elliptic curvature equations, and martingale exit-time attainment on continuous path space.
+
+\section*{References}
+\begin{itemize}
+  \item M. Larsson and J. Ruf (2021). \emph{Relative Arbitrage: Sharp Time Horizons and Motion by Curvature}. Mathematical Finance 31, 885--906 (arXiv:2003.13601v2).
+  \item M. Larsson and J. Ruf (2020). \emph{Minimum curvature flow and martingale exit times}. arXiv:2003.13611v2.
+  \item C. Mantegazza and L. Martinazzi (2012). \emph{A note on quasilinear parabolic equations on manifolds}. Annali della Scuola Normale Superiore di Pisa 11, 857--874.
+  \item M. G. Crandall, H. Ishii, and P.-L. Lions (1992). \emph{User's guide to viscosity solutions of second order partial differential equations}. Bulletin of the AMS 27, 1--67.
+\end{itemize}
+
+\end{document}
