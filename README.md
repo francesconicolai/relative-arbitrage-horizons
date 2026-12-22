@@ -35,15 +35,13 @@ with holdings $\theta_{i,t} = A_t + H(\mu_0) + |\mu_t - e_i|^2 \ge 0$, so the st
 
 ### 2. How fast can you beat a market with four or more stocks? ([q2-simplex-dimensions/](q2-simplex-dimensions/))
 
-**Question.** Let $M_d$ be the critical horizon above which every sufficiently volatile $d$-stock market admits relative arbitrage. Larsson and Ruf evaluated $M_3 = \sqrt{3}/(2\pi)$ and proved the elementary quadratic upper bound $M_d \le 1 - 1/d$, leaving sharper bounds or exact values for $d \ge 4$ open.
+**Question.** Larson and Ruf (2021) focus on $d = 3$ stocks. What happens for $d \geq 4$ stocks? 
 
-**Proposed result.** First, a PDE-free degree-12 polynomial test function strictly beats $1 - 1/d$ in every dimension $d \ge 4$, placing $M_4 \in [0.2757, 0.7413]$. Second, evolving a single planar curve-shortening profile between two vertex rays yields the sharp upper bound
-
+**Proposed result.** The result is probably the most interesting, yet the most technical. Larson and Ruf (2021) already prove a loose bound of $M_d \leq 1 - 1/d$. We propose a tighter bound and conjecture this is the tighest one. ere my understanding of the proof is only partial. What I understand is that a market that is free from arbitrage up to time $L$ corresponds to a martingale that starts in the center $u_d = (1/d, ..., 1/d)$ and keeps wandering around inside the simplex (e.g. the triangle for three stocks). Now $A_t/t \geq 1$, therefore the martingale's expected squared distance from any point must grow at rate of at least 1 per unit of time while staying inside the simplex. Here the strategy seems to be to construct a "balloon" that fills the entire simplex from the center in 
 $$
-M_d \le B_d := \frac{\sqrt{1 - 2/d}}{\arccos(-1/(d-1))} \qquad (d \ge 3),
+B_d = \frac{\sqrt{1 - 2/d}}{\arccos(-1/(d-1))}.
 $$
-
-which recovers $M_3$, gives $M_4 \le 0.3701$, and increases smoothly toward $2/\pi \approx 0.6366$ as $d \to \infty$. Our primary upper-bound proof eliminates viscosity PDE comparison completely by placing a locally enclosing ball around a minimizing contact point and applying bounded optional sampling to $|X_s - z|^2 - s$, and we retain a completed viscosity comparison proof as an independent verification. A matching lower-bound construction from the same planar profile proposes equality $M_d = B_d$, leaving the lower inequality and equality attainment as the main claims for independent geometric-PDE review.
+If the martingale can survive after $B_d$, we could inflate it slower, so its squared radius expands at rate strictly less than 1 per unit of time, but still reaches the walls of the simplex before the martingale finishes. Eventually the martingale must bump into the expanding balloon. This creates the following contradiction: we cannot trap a process whose expected squared distance grows at speed 1 inside a surface whose squared radius grows slower than 1. Therefore it must be the case that $M_d \le B_d$. This is already much tighter than Larson and Ruf (2021), for instance for $d = 4$ we have $0.3701$ vs $0.75$. Also as $d \to \infty$ we approach $2/\pi \approx 0.6366$.
 
 ### 3. What changes when volatility is measured by Shannon entropy? ([q3-entropy-horizons/](q3-entropy-horizons/))
 
