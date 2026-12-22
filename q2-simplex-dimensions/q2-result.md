@@ -9,7 +9,7 @@ Consider a frictionless $d$-stock market ($d \ge 3$) whose market-cap weights $\
 By Larsson and Ruf (2021, Theorems 3.1 and 5.1) and their companion paper, $M_d$ equals the longest deterministic time a unit-trace continuous martingale can remain inside $\Delta_d$,
 
 $$
-v(x) = \sup\bigl\{s \ge 0 : X_0 = x,\; X_r \in \Delta_d,\; \operatorname{tr}[X]_r = r \text{ for } 0 \le r \le s\bigr\}, \qquad M_d = \max_{x \in \Delta_d} v(x) = v(u_d),
+v(x) = \sup\bigl\{s \ge 0 : X_0 = x,\; X_r \in \Delta_d,\; \mathrm{tr}[X]_r = r \text{ for } 0 \le r \le s\bigr\}, \qquad M_d = \max_{x \in \Delta_d} v(x) = v(u_d),
 $$
 
 where $u_d = (1/d, \dots, 1/d)$ is the center of the simplex. Larsson and Ruf evaluated $M_3 = \sqrt{3}/(2\pi) \approx 0.2757$ and proved the elementary upper bound $M_d \le 1 - 1/d$ via the quadratic portfolio $Q(x) = 1 - |x|^2$.
@@ -86,7 +86,7 @@ with lower and upper envelopes at $p = 0$ given by $F_{\ast}(0, M) = -\lambda_1(
 
 ### Step 1: Smooth half-sector evolution and continuation to extinction
 
-In each vertex-pair triangle $P_{ij} = \operatorname{conv}\{0, v_i, v_j\}$, the support profile of the two vertices on $[0, b]$ is $h_\triangle(\theta) = R\cos\theta$. For small $\varepsilon > 0$, approximate $R\sin b\,\delta_b$ by the smooth positive nondecreasing density
+In each vertex-pair triangle $P_{ij} = \mathrm{conv}\{0, v_i, v_j\}$, the support profile of the two vertices on $[0, b]$ is $h_\triangle(\theta) = R\cos\theta$. For small $\varepsilon > 0$, approximate $R\sin b\,\delta_b$ by the smooth positive nondecreasing density
 
 $$
 \rho_\varepsilon^0(\theta) = \varepsilon + \frac{R\sin b}{\varepsilon}\,\eta\!\left(\frac{b - \theta}{\varepsilon}\right) \qquad (\theta \in [0, b]),
@@ -137,7 +137,7 @@ $$
 Now suppose for contradiction that some unit-trace continuous martingale $X$ stays inside $K$ through a deterministic horizon $L > S_\varepsilon$. Fix $c > 1$ and $s_0 > 0$ with $s_0 + cS_\varepsilon < L$, and form the compact support closure
 
 $$
-\mathcal{C} = \overline{\bigl\{(s, x) : s_0 \le s \le L,\; x \in \operatorname{supp}\mathcal{L}(X_s)\bigr\}}.
+\mathcal{C} = \overline{\bigl\{(s, x) : s_0 \le s \le L,\; x \in \mathrm{supp}\mathcal{L}(X_s)\bigr\}}.
 $$
 
 Minimize the shifted contact index

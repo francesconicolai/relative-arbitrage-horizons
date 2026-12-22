@@ -29,7 +29,7 @@ $$
 \frac{2\log 2 / e + o(1)}{\log d} \le \log d - T_d = O\!\left(\frac{(\log\log d)^2}{\log d}\right).
 $$
 
-4. **Arbitrary continuous concave generators (Theorem 3).** Extending to general concave generators (including flat directions and nonsmooth kinks) via a Doob-Meyer compensator clock yields a compact control characterization $\mathcal{T}(G) = \max_{P \in \mathcal{P}} \operatorname{ess\,inf}_P A_\infty^G = \lim_{\varepsilon \downarrow 0} \mathcal{T}(G + \varepsilon Q)$.
+4. **Arbitrary continuous concave generators (Theorem 3).** Extending to general concave generators (including flat directions and nonsmooth kinks) via a Doob-Meyer compensator clock yields a compact control characterization $\mathcal{T}(G) = \max_{P \in \mathcal{P}} \mathrm{ess\,inf}_P A_\infty^G = \lim_{\varepsilon \downarrow 0} \mathcal{T}(G + \varepsilon Q)$.
 
 ## 3. Theorems 1 and 2: Facewise Fisher-Rao PDE and the Splitting Game
 
@@ -56,7 +56,7 @@ $$
 5. **Affine vs. Fisher-Rao Levi-Civita Hessian.** Under the isometry $y_i = 2\sqrt{x_i}$ onto the sphere of radius $2$, a Fisher-Rao geodesic has $x_i''(0) = \frac{1}{2}(q_i^2/x_i - x_i g_x[q, q])$, so
 
 $$
-\operatorname{Hess}^{\mathrm{FR}} v[q, q] = D^2 v[q, q] + \frac{1}{2}\sum_{i=1}^d \partial_i v\left(\frac{q_i^2}{x_i} - x_i g_x[q, q]\right).
+\mathrm{Hess}^{\mathrm{FR}} v[q, q] = D^2 v[q, q] + \frac{1}{2}\sum_{i=1}^d \partial_i v\left(\frac{q_i^2}{x_i} - x_i g_x[q, q]\right).
 $$
 
 The correction terms sum to zero yet need not vanish on level-set tangents; the PDE uses the affine (mixture-connection) Hessian $D^2 v$, while the Fisher-Rao metric enters in the clock denominator.
@@ -65,13 +65,13 @@ The correction terms sum to zero yet need not vanish on level-set tangents; the 
 
 ### Analytic upper bounds (every $d \ge 3$ and sharper $d = 3$)
 
-For any normalized covariance $a$ with $g_x : a = 2$, Fisher whitening gives $a \preceq 2(\operatorname{diag} x - xx^\top)$ and $\operatorname{tr} a \le \min(1, 2Q(x))$, where $Q(x) = 1 - |x|^2$. Setting $m(t) = \mathbb{E} Q(X_t)$ gives $m' \ge -\min(1, 2m)$ from $m(0) = 1 - 1/d$. Because binary entropy satisfies $h(p) \ge 4(\log 2)p(1 - p)$, repeated merging of weights gives $H(x) \ge 2(\log 2)Q(x)$, yielding
+For any normalized covariance $a$ with $g_x : a = 2$, Fisher whitening gives $a \preceq 2(\mathrm{diag} x - xx^\top)$ and $\mathrm{tr} a \le \min(1, 2Q(x))$, where $Q(x) = 1 - |x|^2$. Setting $m(t) = \mathbb{E} Q(X_t)$ gives $m' \ge -\min(1, 2m)$ from $m(0) = 1 - 1/d$. Because binary entropy satisfies $h(p) \ge 4(\log 2)p(1 - p)$, repeated merging of weights gives $H(x) \ge 2(\log 2)Q(x)$, yielding
 
 $$
 T_d + (\log 2)\exp(1 - 2/d - 2T_d) \le \log d \qquad (d \ge 3).
 $$
 
-At $d = 3$, this gives $T_3 < 0.955510800$. Sharpening the trace bound on $\Delta_3$ using the larger eigenvalue $\lambda_{\max}$ of $\operatorname{diag} x - xx^\top$ on the tangent plane gives $\operatorname{tr} a \le 2\lambda_{\max} = q + \sqrt{q^2 - 12p} \le \psi(q)$ (where $\psi(q) = 2q$ for $q \le 1/2$ and $2(1 + \sqrt{1 - 3q/2})/3$ for $q \ge 1/2$), yielding
+At $d = 3$, this gives $T_3 < 0.955510800$. Sharpening the trace bound on $\Delta_3$ using the larger eigenvalue $\lambda_{\max}$ of $\mathrm{diag} x - xx^\top$ on the tangent plane gives $\mathrm{tr} a \le 2\lambda_{\max} = q + \sqrt{q^2 - 12p} \le \psi(q)$ (where $\psi(q) = 2q$ for $q \le 1/2$ and $2(1 + \sqrt{1 - 3q/2})/3$ for $q \ge 1/2$), yielding
 
 $$
 T_3 + \frac{16}{81}(\log 2)e^{2 - 2T_3} \le \log 3 \implies T_3 < 0.946113879.

@@ -40,7 +40,7 @@ The answer has three parts:
 Choose a $2 \times 3$ matrix $U$ whose rows form an orthonormal basis of $\mathbf{1}^\top x = 0$ in $\mathbb{R}^3$ (so $UU^\top = I_2$ and $U^\top U = I_3 - \frac{1}{3}\mathbf{1}\mathbf{1}^\top$). Write
 
 $$
-X_t = U\mu_t, \qquad v_i = Ue_i, \qquad K = U\Delta_3, \qquad D = K^\circ, \qquad A_t = \operatorname{tr}[X]_t = \sum_{i=1}^3 [\mu_i]_t.
+X_t = U\mu_t, \qquad v_i = Ue_i, \qquad K = U\Delta_3, \qquad D = K^\circ, \qquad A_t = \mathrm{tr}[X]_t = \sum_{i=1}^3 [\mu_i]_t.
 $$
 
 The inverse map is $\mu_t = \frac{1}{3}\mathbf{1} + U^\top X_t$. The equilateral triangle $K \subset \mathbb{R}^2$ has center $0$, side length $\sqrt{2}$, area $\sqrt{3}/2$, and squared circumradius $R^2 = |v_i|^2 = 2/3$. The quadratic function becomes $Q(x) = R^2 - |x|^2 = 1 - |\mu|^2$.
@@ -85,7 +85,7 @@ $$
 F_a I + \frac{1}{2} D_x^2 F = \frac{\lambda}{2} e^{-\lambda(u + ca)} \bigl(D^2 u - \lambda\, Du Du^\top + 2cI\bigr) \prec 0.
 $$
 
-Since $F_a > 0$, $F(a, \cdot)$ is strictly concave in $x$. Writing $d[X]_t = C_t\,dA_t$ with $C_t \succeq 0$ and $\operatorname{tr} C_t = 1$ ($dA$-almost everywhere), the compensator
+Since $F_a > 0$, $F(a, \cdot)$ is strictly concave in $x$. Writing $d[X]_t = C_t\,dA_t$ with $C_t \succeq 0$ and $\mathrm{tr} C_t = 1$ ($dA$-almost everywhere), the compensator
 
 $$
 d\Gamma_t = -F_a(A_t, X_t)\,dA_t - \frac{1}{2} D_x^2 F(A_t, X_t) : d[X]_t \ge 0, \qquad \Gamma_0 = 0,
@@ -133,7 +133,7 @@ $$
 \frac{p(x + he) - 2p(x) + p(x - he)}{h^2} \ge 2a\,p(x).
 $$
 
-**Step 3 (Mollify and trade).** Convolve $p$ with a smooth probability kernel supported in a ball of radius less than $\frac{1}{2}\operatorname{dist}(K, \partial K')$. Centered differences commute with convolution, so sending $h \downarrow 0$ yields $D^2 p_\varepsilon \succeq 2a p_\varepsilon I$ on $K$, while preserving $\delta e^{-aS} \le p_\varepsilon \le 1$. Choosing $a > \log(1/\delta)/(T - S)$ and setting
+**Step 3 (Mollify and trade).** Convolve $p$ with a smooth probability kernel supported in a ball of radius less than $\frac{1}{2}\mathrm{dist}(K, \partial K')$. Centered differences commute with convolution, so sending $h \downarrow 0$ yields $D^2 p_\varepsilon \succeq 2a p_\varepsilon I$ on $K$, while preserving $\delta e^{-aS} \le p_\varepsilon \le 1$. Choosing $a > \log(1/\delta)/(T - S)$ and setting
 
 $$
 F(A, x) = 1 - \frac{1}{2} e^{-aA} p_\varepsilon(x)
@@ -164,7 +164,7 @@ Let $G \in C^{1,2}$ on a neighborhood of $[0, T] \times K$, with exposure $h = D
 1. **Initial sprint-and-glide test.** Start at $X_0 = 0$. Spend $2\delta$ units of trace on a tiny segment around $0$ during $[0, \delta/2]$ and return to $0$, then in $[\delta, 2\delta]$ move to a minimizing point $z$ where $\kappa_0(z, e)$ attains $m = \min_{K \times S^1} \kappa_0$, generate the remaining trace $T - 2\delta$ along a shrinking segment in direction $e$ using accelerated reflected Brownian motion, glide linearly (zero volatility) to any $y \in K$, and hold until $T$. Sending segment size and $\delta$ to $0$ yields $f_0(y) + mT \ge 0$ for all $y \in K$, so $m \ge 0$.
 2. **Rigidity at $t = 0$.** The function $f_0 - mQ$ is concave on $K$ (since $D^2(f_0 - mQ) \preceq 0$), equals $-mR^2$ at the interior point $0$, and is at least $-mT$ at every vertex (where $Q = 0$). For $T \le R^2$, interpolation across the three vertices forces $-mR^2 \ge -mT$, hence $m(R^2 - T) = 0$ and an interior minimum at $0$. Therefore $f_0 - mQ$ is constant, giving $f_0(x) = -m|x|^2$.
 3. **Later times $0 < s < T$.** Accumulating $p \in (s, T)$ trace initially, finishing near a vertex, and making a short round trip at time $s$ to spend $T - p$ trace at $(z, e)$ forces $\kappa_s(z, e) \ge m$, while spending all $T$ initially and moving to $y$ at time $s$ forces $f_s(y) \ge -mT$. Repeating the minimum argument yields $f_s(x) = -m|x|^2$ for every $s \in (0, T)$.
-4. **Tie market at $T = 2/3$.** Take $0 < 2a < \operatorname{dist}(0, \partial K)$, an independent uniform unit vector $U_0$, planar rotation $\mathcal{R}_\beta$, and $X_t = a(\mathcal{R}_{W_{2t}/a} U_0 - U_0)$ on $[0, T/2]$ (so $A_t = 2t$ and $X_t$ has a planar density for $t > 0$), followed by a linear transfer to a vertex $v_1$ at $T$ and reflected Brownian motion along an edge thereafter. On this market, the additive gain of $-2kX$ is $k(T - R^2) = 0$. For a positive multiplicative generator, the log-return identity on interior linear transfers toward $\rho v_1$ ($\rho \uparrow 1$) adds a strictly negative quadratic-variation term
+4. **Tie market at $T = 2/3$.** Take $0 < 2a < \mathrm{dist}(0, \partial K)$, an independent uniform unit vector $U_0$, planar rotation $\mathcal{R}_\beta$, and $X_t = a(\mathcal{R}_{W_{2t}/a} U_0 - U_0)$ on $[0, T/2]$ (so $A_t = 2t$ and $X_t$ has a planar density for $t > 0$), followed by a linear transfer to a vertex $v_1$ at $T$ and reflected Brownian motion along an edge thereafter. On this market, the additive gain of $-2kX$ is $k(T - R^2) = 0$. For a positive multiplicative generator, the log-return identity on interior linear transfers toward $\rho v_1$ ($\rho \uparrow 1$) adds a strictly negative quadratic-variation term
 
 $$
 -4k^2 a^2 \int_0^{T/2} \sin^2(W_{2t}/a)\,dt < 0,
@@ -180,7 +180,7 @@ For a general Borel field $h(t, x)$, universal integrability first implies local
 
 ### Proof outline
 
-1. **Critical martingale up to $T_{\ast}$.** Start at $X_0 = 0$ with the critical unit-trace martingale of Larsson and Ruf (2021, Theorem 4.3), which satisfies $\operatorname{tr}[X]_t = t$ and $w(X_t) = T_{\ast} - t$ on $[0, T_{\ast}]$, so $X_{T_{\ast}} \in \partial K$.
+1. **Critical martingale up to $T_{\ast}$.** Start at $X_0 = 0$ with the critical unit-trace martingale of Larsson and Ruf (2021, Theorem 4.3), which satisfies $\mathrm{tr}[X]_t = t$ and $w(X_t) = T_{\ast} - t$ on $[0, T_{\ast}]$, so $X_{T_{\ast}} \in \partial K$.
 2. **No vertex atoms.** For any vertex $v$ and $\varepsilon > 0$, setting $s = T_{\ast} - t + \varepsilon$ and $f(t, x) = s^{-1/2}\exp(-|x - v|^2/(2s))$ gives a nonnegative supermartingale (since $C_t \preceq I$ implies $(X_t - v)^\top C_t (X_t - v) \le |X_t - v|^2$). Thus $\mathbb{P}(X_{T_{\ast}} = v) \le \sqrt{\varepsilon/(T_{\ast} + \varepsilon)} \to 0$. Hence $X_{T_{\ast}}$ lies strictly inside an open edge of $K$ almost surely.
 3. **Brownian taboo continuation.** Write $X_{T_{\ast}} = p + e Y_0$ on its unique open edge of length $\ell = \sqrt{2}$, and continue for $u \ge 0$ by $X_{T_{\ast} + u} = p + e Y_u$ where $dY_u = dB_u + \frac{h'(Y_u)}{h(Y_u)}\,du$ with $h(y) = \sin(\pi y/\ell)$ and $\kappa = \pi^2/(2\ell^2)$. Because $D_u = e^{-\kappa u} h(Y_0)/h(Y_u) > 0$ satisfies $dD_u = -D_u (h'/h)(Y_u)\,dB_u$, the process $Y$ never hits the endpoints $0$ or $\ell$, and $A_t = t$ holds forever.
 4. **Zero surplus.** Normalize $V_0 = 1$. Continuity and nonloss at all rational $t > T_{\ast}$ give $V_t \ge 1$ for all $t \ge T_{\ast}$. Because $X$ is a martingale on $[0, T_{\ast}]$, nonnegative wealth $V$ is a supermartingale on $[0, T_{\ast}]$, forcing $V_{T_{\ast}} = 1$ almost surely. On the edge, the nonnegative surplus $G_u = V_{T_{\ast} + u} - 1$ satisfies $d(D_u G_u) = D_u (J_u - G_u b(Y_u))\,dB_u$, a nonnegative local martingale starting at $0$. Hence $D_u G_u \equiv 0$, so $G_u \equiv 0$ and $V_t = V_0$ for all $t \ge T_{\ast}$.

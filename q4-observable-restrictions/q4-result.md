@@ -61,7 +61,7 @@ Let $H(x) = \sum_{i=1}^d x_i^2$. For $d \ge 3$ and $1/d \le \ell < h \le 1/2$, u
 
 ### Weight caps and net movement (Theorems 3, 7, and 9)
 
-The balanced-polytope geometric theorem (Draft F, Theorem 9) states that if $K$ satisfies $\sup_{x \in K} x \cdot n \le C\cos\psi(n) + e$ for unit vectors $\{a_i\}$ of minimum mutual angle $2b < \pi$, then $M(K) \le e^2 + 2eC(\sin b)/b + C^2(\sin b \cos b)/b$, with equality for $K = \operatorname{conv}\{R a_i\}$ when nearest-neighbor tangents balance to zero.
+The balanced-polytope geometric theorem (Draft F, Theorem 9) states that if $K$ satisfies $\sup_{x \in K} x \cdot n \le C\cos\psi(n) + e$ for unit vectors $\{a_i\}$ of minimum mutual angle $2b < \pi$, then $M(K) \le e^2 + 2eC(\sin b)/b + C^2(\sin b \cos b)/b$, with equality for $K = \mathrm{conv}\{R a_i\}$ when nearest-neighbor tangents balance to zero.
 
 1. **General weight cap (Theorem 3):** For $K_m = \{x \in \Delta_d : \max_i x_i \le m\}$ ($1/d \le m < 1$) and $\delta = \min(1 - m, 1/2)$, the identity $\cos\theta + \cos(2b - \theta) = 2\cos b\cos(b - \theta) \le 2\cos b$ gives support bound $(1 - 2\delta)R\cos\theta + 2\delta B$ (with $B = R\cos b = \sqrt{1/2 - 1/d}$), yielding
 
@@ -70,7 +70,7 @@ M(K_m) \le M_d - 4\delta^2(M_d - B^2) < M_d.
 $$
 
 2. **Exact reciprocal caps:** For $m = 1/k$ ($1 \le k < d$), vertices put $1/k$ on each $k$-subset, with centered squared radius $R_k^2 = 1/k - 1/d$, nearest-neighbor angle $\cos\alpha_k = 1 - d/[k(d - k)]$, and balanced tangents, giving $M(K_{1/k}) = (1/k - 1/d)\sin(\alpha_k)/\alpha_k$. For $d = 4, k = 2$, $M(K_{1/2}) = 1/(2\pi)$.
-3. **Net one-way movement (Theorem 7):** Under $\frac{1}{2}\|\mu_T - \mu_0\|_1 \le L \le 1/3$, conditional expectation confines displacements to $L\operatorname{conv}\{e_i - e_j : i \ne j\}$ (radius $\sqrt{2}L$, nearest angle $\pi/3$, balanced tangents), giving upper bound $3\sqrt{3}L^2/\pi$, attained by a centered regular hexagon inside a three-name face.
+3. **Net one-way movement (Theorem 7):** Under $\frac{1}{2}\|\mu_T - \mu_0\|_1 \le L \le 1/3$, conditional expectation confines displacements to $L\mathrm{conv}\{e_i - e_j : i \ne j\}$ (radius $\sqrt{2}L$, nearest angle $\pi/3$, balanced tangents), giving upper bound $3\sqrt{3}L^2/\pi$, attained by a centered regular hexagon inside a three-name face.
 
 ## 5. Covariance Dispersion and Physical Probabilities
 
@@ -148,7 +148,7 @@ $$
 V_T=V_\tau=1+\alpha S+H(\mu_0)-1/d\ge 1+\alpha S>1.
 $$
 
-This case is feasible. For example, in normalized time choose a tangent unit vector $e$ and $0<b<1/d$. Let $Z$ be a scalar Brownian bridge from zero to zero on $[0,\alpha S]$, followed by an independent Brownian motion starting at zero. Set $g_b(x)=\operatorname{dist}(x,2b\mathbb Z)$. Then $u+e\,g_b(Z_t)$ stays in the simplex and returns to $u$ at $\alpha S$. The bridge drift is integrable up to its pinning time $a=\alpha S$ since $\mathbb E|Z_t|/(a-t)\le 1/\sqrt{a-t}$ for $t<a$. The piecewise linear function $g_b$ has slopes of absolute value one away from its countable kinks. The Ito-Tanaka and occupation time formulas therefore give trace $t$.
+This case is feasible. For example, in normalized time choose a tangent unit vector $e$ and $0<b<1/d$. Let $Z$ be a scalar Brownian bridge from zero to zero on $[0,\alpha S]$, followed by an independent Brownian motion starting at zero. Set $g_b(x)=\mathrm{dist}(x,2b\mathbb Z)$. Then $u+e\,g_b(Z_t)$ stays in the simplex and returns to $u$ at $\alpha S$. The bridge drift is integrable up to its pinning time $a=\alpha S$ since $\mathbb E|Z_t|/(a-t)\le 1/\sqrt{a-t}$ for $t<a$. The piecewise linear function $g_b$ has slopes of absolute value one away from its countable kinks. The Ito-Tanaka and occupation time formulas therefore give trace $t$.
 
 **Running maximum.** The cap $\mathbb E_P[R_S]\le1/d$ forces all sampled weights to equal $u$ simultaneously almost surely. For a continuous nondecreasing clock, the first-passage substitution and the occupation time formula give
 

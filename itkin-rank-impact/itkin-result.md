@@ -10,7 +10,7 @@ $$
 Y = X + D(q - b), \qquad db = \rho(q - b)\,dt, \qquad b_0 = q_0,
 $$
 
-where $q_i = Q_i / (a N_i)$ are normalized share holdings, $D = \operatorname{diag}(D_i)$ ($D_i = a \lambda_i N_i^2 > 0$) are impact slopes, $\rho = \operatorname{diag}(\rho_i)$ ($\rho_i \ge 0$) are decay rates, $M = \mathbf{1}^\top Y$, and $\mu = Y / M$. With no bank account, self-financing requires the quadratic-variation bracket correction
+where $q_i = Q_i / (a N_i)$ are normalized share holdings, $D = \mathrm{diag}(D_i)$ ($D_i = a \lambda_i N_i^2 > 0$) are impact slopes, $\rho = \mathrm{diag}(\rho_i)$ ($\rho_i \ge 0$) are decay rates, $M = \mathbf{1}^\top Y$, and $\mu = Y / M$. With no bank account, self-financing requires the quadratic-variation bracket correction
 
 $$
 d(q^\top Y) = q^\top dY + \frac{1}{2}\sum_{i=1}^n D_i\,d[q_i], \qquad dV = q^\top d\mu + \frac{1}{2M}\sum_{i=1}^n D_i\,d[q_i],
@@ -38,7 +38,7 @@ $$
 Define the convex projection value function
 
 $$
-F(c, x, b) = \min_{v \in K} \left\{ x^\top(c\mathbf{1} + v) + \frac{1}{2}\|c\mathbf{1} + v - b\|_D^2 \right\}, \qquad u(c, x, b) = \operatorname{proj}_K^D(b - c\mathbf{1} - D^{-1}x),
+F(c, x, b) = \min_{v \in K} \left\{ x^\top(c\mathbf{1} + v) + \frac{1}{2}\|c\mathbf{1} + v - b\|_D^2 \right\}, \qquad u(c, x, b) = \mathrm{proj}_K^D(b - c\mathbf{1} - D^{-1}x),
 $$
 
 with $q = c\mathbf{1} + u$ and $y = x + D(q - b)$. The optimality condition is $y^\top(v - u) \ge 0$ for all $v \in K$ (so $u$ minimizes $v^\top y$ over $K$ at the *endogenous* observed weights). Its envelope derivatives are $F_x = q$, $F_b = -D(q - b)$, and $F_c = \mathbf{1}^\top y = M > 0$.
@@ -57,7 +57,7 @@ with $q = c\mathbf{1} + u$ and $y = x + D(q - b)$. The optimality condition is $
 
 ### Proof outline
 
-1. **Scalar inversion and finite variation of $c$.** Because $F$ is locally $C^{1,1}$ with $F_c = M > 0$, the implicit function theorem gives a locally $C^{1,1}$ inverse $c = \chi(U, X, b)$. Substituting into $dU = q^\top dX - \sum_i \rho_i D_i(q_i - b_i)^2\,dt$ and $db_i = \rho_i(q_i - b_i)\,dt$ gives a locally Lipschitz SDE in $(U, b)$. Applying the $C^{1,1}$ chain rule to $U = F(c, X, b)$ yields $M\,dc^m = 0$, proving $c$ has finite variation. Because $u = \operatorname{clip}((h - X_i)/D_i + b_i - c, 0, 1)$ is continuous piecewise affine in $(c, X, b)$, $q$ is a continuous semimartingale.
+1. **Scalar inversion and finite variation of $c$.** Because $F$ is locally $C^{1,1}$ with $F_c = M > 0$, the implicit function theorem gives a locally $C^{1,1}$ inverse $c = \chi(U, X, b)$. Substituting into $dU = q^\top dX - \sum_i \rho_i D_i(q_i - b_i)^2\,dt$ and $db_i = \rho_i(q_i - b_i)\,dt$ gives a locally Lipschitz SDE in $(U, b)$. Applying the $C^{1,1}$ chain rule to $U = F(c, X, b)$ yields $M\,dc^m = 0$, proving $c$ has finite variation. Because $u = \mathrm{clip}((h - X_i)/D_i + b_i - c, 0, 1)$ is continuous piecewise affine in $(c, X, b)$, $q$ is a continuous semimartingale.
 2. **Nonsmooth chain rule and orthogonal decomposition.** With $h = Y_{(k+1)}$, off $\{Y_i = h\}$ the coordinate $u_i$ is locally constant ($0$ or $1$), so $\sum_i Y_i\,du_i = h\sum_i du_i = 0$ and $\sum_i d[Y_i, u_i] = 0$ by occupation. Hence $dG(\mu) = u^\top d\mu$. On $A$, all $dY_i^m$ coincide while $D^{1/2} dq^m \in E_A$, yielding the orthogonal split and the pair-sum growth formula.
 3. **Positivity boundary (Corollary 3.3).** When all decay rates agree, $b = \bar{c}\mathbf{1} + \bar{u}$ with $\bar{c} \le c$ and $\bar{u} \in K$, so at least one $i \in \arg\min Y$ has $u_i \ge \bar{u}_i$, giving $\min Y \ge \min X$. Whenever $\rho_i < \rho_j$, switching a unit from $i$ to $j$ while tied and waiting $s > 0$ produces $v_i + v_j = e^{-\rho_i s} + 1 - e^{-\rho_j s} > 1$, allowing a rescaled allocation $u_l < v_l$ on the tied block that keeps $X_l > 0$ as the common observed level hits $0$.
 
@@ -76,13 +76,13 @@ w(V_{\mathrm{end}} - 1) = \frac{C}{2\ell}\left(\sqrt{C^2 + K_l} - C\right), \qqu
 $$
 
 It saturates completely once $w \ge C\sup_{[s, t]}|R|/(\ell r_{\ast})$. If $R$ is a bounded martingale, $\mathbb{E}(V_{\mathrm{end}} - 1) = -(d/C)\mathbb{E}[(V_{\mathrm{end}} - 1)^2] \le 0$, so positive accounting growth $\Gamma$ can coexist with a realized trading loss.
-3. **Optimal exposure and dollar capacity (Theorem 7.1 & Proposition 7.2):** Under an Ornstein-Uhlenbeck fundamental model $dR = -\kappa R\,dt + \sigma\Pi\,dB$ stopped at $\max_i |R_i| = r$, maximizing $\mathbb{E}[Z_T - \gamma[Z]_T/2]$ subject to rank-monotone observed holdings yields $v^{\ast} = \operatorname{proj}_{K_0}(-pR)$ with $p = \min\{\kappa/(\gamma\sigma^2), 1/d\}$. The full bottom-rank rule is optimal if and only if $\gamma\sigma^2 \le \kappa d$, and expected excess cash $\mathbb{E}[a Z_T] = \frac{\kappa}{\ell}\mathbb{E}\int_0^{T\wedge\tau} f_{-R_t}(d)\,dt$ is concave and saturates at $d_{\ast} = r / \min(\alpha, 1 - \alpha)$.
+3. **Optimal exposure and dollar capacity (Theorem 7.1 & Proposition 7.2):** Under an Ornstein-Uhlenbeck fundamental model $dR = -\kappa R\,dt + \sigma\Pi\,dB$ stopped at $\max_i |R_i| = r$, maximizing $\mathbb{E}[Z_T - \gamma[Z]_T/2]$ subject to rank-monotone observed holdings yields $v^{\ast} = \mathrm{proj}_{K_0}(-pR)$ with $p = \min\{\kappa/(\gamma\sigma^2), 1/d\}$. The full bottom-rank rule is optimal if and only if $\gamma\sigma^2 \le \kappa d$, and expected excess cash $\mathbb{E}[a Z_T] = \frac{\kappa}{\ell}\mathbb{E}\int_0^{T\wedge\tau} f_{-R_t}(d)\,dt$ is concave and saturates at $d_{\ast} = r / \min(\alpha, 1 - \alpha)$.
 
 ## 6. Lean 4 Formalization and Its Current Boundary
 
 The Lean 4 module [../lean/RelativeArbitrage/RankImpact.lean](../lean/RelativeArbitrage/RankImpact.lean) compiles with zero `sorry` (`lake build`) and machine-checks eight core algebraic and discrete theorems of the manuscript:
 
-1. `two_asset_clipping_optimality`: Exact equivalence of $p = \operatorname{clip}(-B/L, 0, 1)$ with minimizing $pg$ on $[0, 1]$ (Section 2).
+1. `two_asset_clipping_optimality`: Exact equivalence of $p = \mathrm{clip}(-B/L, 0, 1)$ with minimizing $pg$ on $[0, 1]$ (Section 2).
 2. `pair_sum_trace_identity`: Exact two-asset orthogonal-projector pair-sum formula (3.4).
 3. `discrete_linear_book_identity`: Equivalence of (6.1) with exact linear-book block execution $(q - q^-)^\top(Y^- + \frac{1}{2}D(q - q^-)) = 0$.
 4. `round_trip_M_squared_identity` and `martingale_financing_drag`: Exact expansion $M^2 = C^2 + 4d(U - C) + R^2 - (R + d\theta)^2$ and exit drag $C(V_{\mathrm{end}} - 1) = -d(V_{\mathrm{end}} - 1)^2$ (Theorem 6.1).
