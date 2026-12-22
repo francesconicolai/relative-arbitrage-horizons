@@ -35,13 +35,15 @@ with holdings $\theta_{i,t} = A_t + H(\mu_0) + |\mu_t - e_i|^2 \ge 0$, so the st
 
 ### 2. How fast can you beat a market with four or more stocks? ([q2-simplex-dimensions/](q2-simplex-dimensions/))
 
-**Question.** Larson and Ruf (2021) focus on $d = 3$ stocks. What happens for $d \geq 4$ stocks? 
+**Question.** Larsson and Ruf (2021) focus on $d = 3$ stocks. What happens for $d \geq 4$ stocks?
 
-**Proposed result.** The result is probably the most interesting, yet the most technical. Larson and Ruf (2021) already prove a loose bound of $M_d \leq 1 - 1/d$. We propose a tighter bound and conjecture this is the tighest one. ere my understanding of the proof is only partial. What I understand is that a market that is free from arbitrage up to time $L$ corresponds to a martingale that starts in the center $u_d = (1/d, ..., 1/d)$ and keeps wandering around inside the simplex (e.g. the triangle for three stocks). Now $A_t/t \geq 1$, therefore the martingale's expected squared distance from any point must grow at rate of at least 1 per unit of time while staying inside the simplex. Here the strategy seems to be to construct a "balloon" that fills the entire simplex from the center in 
+**Proposed result.** The result is probably the most interesting, yet the most technical. Larsson and Ruf (2021) already prove a loose bound of $M_d \leq 1 - 1/d$. We propose a tighter bound and conjecture this is the tightest one. Here my understanding of the proof is only partial. What I understand is that a market that is free from arbitrage up to time $L$ corresponds to a martingale that starts in the center $u_d = (1/d, \dots, 1/d)$ and keeps wandering around inside the simplex (e.g. the triangle for three stocks). Now $A_t/t \geq 1$, therefore the martingale's expected squared distance from any point must grow at rate of at least 1 per unit of time while staying inside the simplex. Here the strategy seems to be to construct a "balloon" that fills the entire simplex from the center in
+
 $$
 B_d = \frac{\sqrt{1 - 2/d}}{\arccos(-1/(d-1))}.
 $$
-If the martingale can survive after $B_d$, we could inflate it slower, so its squared radius expands at rate strictly less than 1 per unit of time, but still reaches the walls of the simplex before the martingale finishes. Eventually the martingale must bump into the expanding balloon. This creates the following contradiction: we cannot trap a process whose expected squared distance grows at speed 1 inside a surface whose squared radius grows slower than 1. Therefore it must be the case that $M_d \le B_d$. This is already much tighter than Larson and Ruf (2021), for instance for $d = 4$ we have $0.3701$ vs $0.75$. Also as $d \to \infty$ we approach $2/\pi \approx 0.6366$.
+
+If the martingale can survive after $B_d$, we could inflate it slower, so its squared radius expands at rate strictly less than 1 per unit of time, but still reaches the walls of the simplex before the martingale finishes. Eventually the martingale must bump into the expanding balloon. This creates the following contradiction: we cannot trap a process whose expected squared distance grows at speed 1 inside a surface whose squared radius grows slower than 1. Therefore it must be the case that $M_d \le B_d$. This is already much tighter than Larsson and Ruf (2021), for instance for $d = 4$ we have $0.3701$ vs $0.75$. Also as $d \to \infty$ we approach $2/\pi \approx 0.6366$.
 
 ### 3. What changes when volatility is measured by Shannon entropy? ([q3-entropy-horizons/](q3-entropy-horizons/))
 
