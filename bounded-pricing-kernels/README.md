@@ -1,12 +1,12 @@
 # Bounded Pricing Kernels, Expected Shortfall, and Peak Concentration
 
-This folder develops a follow-up direction that grew directly out of the physical-expectation discontinuity in [Question 4](../q4-observable-restrictions/). When a physical cap $\mathbb{E}_P[H(\mu_{\alpha T})] \le h$ is imposed with $h > 1/d$, an unrestricted equivalent martingale measure can preserve the entire horizon $M_d$ by assigning arbitrarily large pricing density $Z = dQ/dP$ to rare high-concentration paths. Bounding the pricing kernel by $0 < dQ/dP \le K$ ($K \ge 1$) removes that discontinuity, yields sharp performance horizons, and connects stochastic portfolio theory to Expected Shortfall.
+This folder develops a follow-up direction that grew directly out of the physical-expectation discontinuity in [Question 4](../q4-observable-restrictions/). When a physical cap $`\mathbb{E}_P[H(\mu_{\alpha T})] \le h`$ is imposed with $h > 1/d$, an unrestricted equivalent martingale measure can preserve the entire horizon $M_d$ by assigning arbitrarily large pricing density $Z = dQ/dP$ to rare high-concentration paths. Bounding the pricing kernel by $0 < dQ/dP \le K$ ($K \ge 1$) removes that discontinuity, yields sharp performance horizons, and connects stochastic portfolio theory to Expected Shortfall.
 
 ## Documents and code
 
 - [bounded-pricing-kernels.pdf](bounded-pricing-kernels.pdf): 9-page research note deriving:
   - The exact single-observation horizon $L_D = \min\{M_d, K(h - 1/d)/\alpha\}$ (sharp via a small-ball mixture $P = K^{-1}Q + (1 - K^{-1})Q(\cdot \mid E_r)$).
-  - The exact running-maximum horizon $L_R = \max\{S \in [0, M_d] : C_d(S) \le K(h - 1/d)\}$, where $C_d(S) = \min_Q \mathbb{E}_Q[\max_{s \le S} H(\mu_s) - 1/d]$, with $C_d(S) = S$ for $S \le 1/2 - 1/d$, strict nonlinearity $C_3(S) > S$ for $1/6 < S \le M_3$, an extended linear regime for $d \ge 4$, and a convergent finite-tree optimization formula $L_R = \lim_{n \to \infty} U_n$.
+  - The exact running-maximum horizon $L_R = \max\{S \in [0, M_d] : C_d(S) \le K(h - 1/d)\}$, where $`C_d(S) = \min_Q \mathbb{E}_Q[\max_{s \le S} H(\mu_s) - 1/d]`$, with $C_d(S) = S$ for $S \le 1/2 - 1/d$, strict nonlinearity $C_3(S) > S$ for $1/6 < S \le M_3$, an extended linear regime for $d \ge 4$, and a convergent finite-tree optimization formula $L_R = \lim_{n \to \infty} U_n$.
   - Non-commuting limits ($\lim_{h \downarrow 1/d}\lim_{K \to \infty} L = M_d$ versus $\lim_{K \to \infty}\lim_{h \downarrow 1/d} L = 0$) explaining the Q4 discontinuity.
   - Expected Shortfall trading duality: above the cutoff, a long-only strategy guarantees strictly positive average relative gain in the worst $1/K$ fraction of outcomes ($\mathcal{L}_K(G) > 0$).
 - [peak-concentration-3stocks.pdf](peak-concentration-3stocks.pdf): 12-page research note on the three-stock peak cost $C_3(S)$, deriving:
