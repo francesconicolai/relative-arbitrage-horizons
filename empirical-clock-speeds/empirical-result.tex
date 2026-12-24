@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title{\textbf{Which Volatility Clocks Run Fastest in U.S. Equities? Evidence from CRSP (1963--2024)}}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.5pt,arc=2pt]
+\textbf{What this paper does.} Question~7 classified the theoretical arbitrage horizons of the power (Tsallis) volatility clocks $A_t^{(\alpha)}$ and the geometric-mean clock $R_d$, showing that static diversity portfolios become asymptotically horizon-optimal as $d \to \infty$ when $0 < \alpha \le 1$ and remain permanently suboptimal when $\alpha > 1$. Here we take those clocks to 62 years of daily U.S. equity data (CRSP NYSE/AMEX/NASDAQ common stocks, 1963--2024) and measure how many calendar years each clock takes to reach its guaranteed relative-arbitrage horizon. Across market-cap Top-$d$ universes ($d = 3$ to all $\approx 4,621$ common stocks), historical decades, 1,000 random multi-year windows ($L = 1, 3, 5, 10$ years), 3,000 random stock groups drawn from three pools, fixed-$d$ size tiers, and industry sectors, four empirical patterns emerge. First, raw quadratic variation ($\alpha = 2$) collapses as the number of stocks grows, rising from 93.8 years in Top~3 to 2,347.3 years in Top~500 and 3,310.5 years across all common stocks (still 1,493.8 years in Top~500 after Question~2's $2/\pi$ speedup). Second, the fastest power clock shifts steadily downward into Fernholz's diversity regime $0 < \alpha < 1$ as $d$ expands, moving from $\alpha \approx 1.50$ (Top~3) to $\alpha = 0.50$ (Top~50, Top~100, and Top~500 at 114.3 years) and $\alpha = 0.25$ across all common stocks (54.8 years worst-case, 35.9 years from actual start weights). Third, in Top~500, $\alpha = 0.50$ beats both Shannon entropy ($\alpha = 1$) and raw quadratic variation ($\alpha = 2$) in every decade from 1963 to 2024 and in 100.0\% of random 1-, 3-, 5-, and 10-year windows. Fourth, the geometric-mean clock $R_d$ runs fastest on paper (39.2 years in Top~500, 10.9 years worst-case and 1.4 years actual-start across all stocks) because it equal-weights cross-sectional return variance across volatile micro-caps, leaving the clock exposed to immediate shutdown if any stock hits zero.
+\end{tcolorbox}
+
+\section{Empirical Question and Scale-Free Measurement}
+
+Under the power (Tsallis) clock of Question~7,
+\[
+A_t^{(\alpha)} := \frac{1}{2}\sum_{i=1}^d \int_0^t 1_{\{\mu_{i,s} > 0\}}\,\mu_{i,s}^{\alpha - 2}\,d[\mu_i]_s, \qquad \alpha \in \R,
+\]
+additive functional generation by $G_\alpha(x) = \frac{1 - \sum_{i=1}^d x_i^\alpha}{\alpha(\alpha - 1)}$ ($\alpha > 0, \alpha \ne 1$) or $G_1(x) = -\sum_{i=1}^d x_i \log x_i$ guarantees $V_T > 1$ from any starting allocation once $A_T^{(\alpha)} > G_\alpha(u_d)$, and from the observed start $\mu_0$ once $A_T^{(\alpha)} > G_\alpha(\mu_0)$. For the geometric-mean generator $R_d(x) = \prod_{i=1}^d x_i^{1/d}$, Question~7 Theorem~2 establishes $T_d(R_d) = 1/d$ for all $d \ge 3$.
+
+Because $A_t^{(\alpha)}$ carries different units across $\alpha$, we place all clocks on a common economic scale by computing implied \emph{calendar years to the static arbitrage horizon}:
+\[
+\tau_{\mathrm{worst}}(\alpha) := \frac{G_\alpha(u_d)}{\widehat{\eta}_d(\alpha)}, \qquad \tau_{\mathrm{init}}(\alpha) := \frac{\overline{G_\alpha(\mu_0)}}{\widehat{\eta}_d(\alpha)},
+\]
+where $\widehat{\eta}_d(\alpha)$ is the annualized clock rate. Lower values indicate a faster clock. At $\alpha = 2$, we also evaluate Question~2's sharp upper bound $\tau_{\mathrm{Q2}}(2) = (B_d/2)/\widehat{\eta}_d(2)$ where $B_d = \sqrt{1 - 2/d}/\arccos(-1/(d-1))$. For $0 < \alpha \le 1$, Question~7 Theorem~3 proves $T_d(\alpha)/G_\alpha(u_d) \to 1$, so $\tau_{\mathrm{worst}}(\alpha)$ already matches the sharp theoretical horizon in large universes.
+
+\paragraph{Data and closed-market construction.}
+We use daily CRSP U.S. common stocks (\texttt{shrcd} $\in \{10, 11\}$, \texttt{exchcd} $\in \{1, 2, 3\}$) from \texttt{dsf}, \texttt{dsenames}, and \texttt{dsedelist} over January~1963 through December~2024 ($62$ calendar years, $15,606$ trading days, $286,510$ stock-year cohorts). To respect the closed-market assumption of stochastic portfolio theory without entry, exit, or issuance jumps, each cohort initializes dollar capitalizations $M_{i,0}$ at the last trading day before the window starts and evolves $M_{i,t} = M_{i,t-1}(1 + r_{i,t})$ daily using total returns combined with delisting returns \texttt{dlret} on delisting dates (holding post-delisting proceeds at zero return inside the basket). Across 1963--2024, the exact discrete Bregman/Tsallis compensator $\Delta \Gamma_t^{(\alpha)} = G_\alpha(\mu_{t-1}) - G_\alpha(\mu_t) + \nabla G_\alpha(\mu_{t-1})\cdot(\mu_t - \mu_{t-1})$ and the quadratic-variation proxy $\Delta A_t^{(\alpha)} = \frac{1}{2}\sum_i 1_{\{\mu_{i,t-1} > 0\}}\mu_{i,t-1}^{\alpha - 2}(\Delta \mu_{i,t})^2$ agree within 0.1\%--0.5\% across Top~10 and Top~500 baskets (ratio $0.999$ to $1.005$, and $0.954$ to $1.001$ across all $\approx 4,621$ common stocks).
+
+\section{\texorpdfstring{Market-Cap Top-$d$ Universes and Dimension Scaling}{Market-Cap Top-d Universes and Dimension Scaling}}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Universe & Avg $d$ & $\alpha = 0.25$ & $\alpha = 0.50$ & $\alpha = 0.75$ & $\alpha = 1.00$ & $\alpha = 1.50$ & $\alpha = 2.00$ & Q2 ($B_d/2$) & $R_d$ yrs \\
+\midrule
+Top 3 & 3.0 & 268.0 (38.9) & 153.8 (22.4) & 118.1 (17.2) & 102.3 (14.9) & \textbf{91.8} (13.4) & 93.8 (13.7) & 38.8 & 92.4 \\
+Top 5 & 5.0 & 237.2 (37.5) & 145.4 (22.8) & 119.4 (18.5) & \textbf{110.8} (17.0) & 115.0 (17.1) & 137.1 (19.6) & 72.8 & 66.8 \\
+Top 10 & 10.0 & 222.6 (34.5) & 145.2 (22.5) & \textbf{127.9} (19.7) & 128.4 (19.6) & 159.6 (23.7) & 233.9 (32.9) & 138.8 & 54.9 \\
+Top 25 & 25.0 & 207.4 (32.2) & 144.1 (22.2) & \textbf{136.9} (21.0) & 150.8 (22.9) & 236.9 (34.4) & 457.3 (61.5) & 284.7 & 47.6 \\
+Top 50 & 50.0 & 190.7 (27.5) & \textbf{138.6} (19.7) & 139.1 (19.7) & 164.1 (23.2) & 308.6 (42.4) & 730.8 (94.1) & 460.8 & 43.0 \\
+Top 100 & 100.0 & 174.7 (25.4) & \textbf{132.5} (18.6) & 139.8 (19.4) & 175.6 (24.3) & 389.4 (52.9) & 1,102.7 (143.6) & 699.2 & 40.4 \\
+Top 250 & 250.0 & 155.9 (21.8) & \textbf{123.6} (16.6) & 137.9 (18.3) & 186.9 (24.9) & 509.5 (70.1) & 1,771.3 (248.6) & 1,126.3 & 40.0 \\
+Top 500 & 500.0 & 137.8 (17.8) & \textbf{114.3} (14.2) & 133.5 (16.5) & 191.1 (24.3) & 598.8 (82.9) & 2,347.3 (347.1) & 1,493.8 & 39.2 \\
+All & 4,621.1 & \textbf{54.8} (7.9) & 76.0 (9.0) & 119.0 (12.8) & 197.9 (22.1) & 749.4 (101.2) & 3,310.5 (512.4) & 2,107.6 & 10.9 \\
+\bottomrule
+\end{tabular}
+\caption{Calendar years to the worst-case static horizon $G_\alpha(u_d)/\overline{A_\alpha}$ across market-cap Top-$d$ universes (CRSP daily common stocks, $N = 62$ annual closed cohorts, 1963--2024). Newey--West (3-lag) delta-method standard errors appear in parentheses; bold marks the fastest power clock in each row.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_clock_speed_by_alpha.pdf}
+\caption{Small-cap-weighted clocks ($0 < \alpha < 1$) dominate as the number of stocks grows. Calendar years to worst-case static horizon $G_\alpha(u_d)/\overline{A_\alpha}$ across $\alpha \in [0.25, 3.00]$ for four CRSP universes (1963--2024, 62 annual closed cohorts).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_dimension_scaling.pdf}
+\caption{Raw quadratic variation collapses with market size while Fernholz diversity ($\alpha = 0.50$) stays fast. Log-log scaling of worst-case calendar horizons across $d = 3$ to all $\approx 4,621$ CRSP common stocks (1963--2024), with 95\% Newey--West (3-lag) confidence bands.}
+\end{figure}
+
+Table~1 and Figures~1--2 document a clean dimensional shift. In Top~3, raw quadratic variation ($\alpha = 2$) takes 93.8 years (38.8 years under Question~2's sharp $M_3 = \sqrt{3}/(2\pi)$). As $d$ expands, $\alpha = 2$ explodes to 2,347.3 years in Top~500 and 3,310.5 years across all common stocks, while the fastest power clock moves into $0 < \alpha < 1$, reaching 114.3 years at $\alpha = 0.50$ in Top~500 and 54.8 years at $\alpha = 0.25$ across all common stocks (35.9 years from actual year-start weights).
+
+In a homogeneous equal-weight market ($\mu_i = 1/d$, variance $\bar{\sigma}^2$), $dA_t^{(\alpha)}/dt \approx \frac{1}{2} d^{1-\alpha}\bar{\sigma}^2$, so $\tau_{\mathrm{hom}}(\alpha) = G_\alpha(u_d)/(\frac{1}{2}d^{1-\alpha}\bar{\sigma}^2)$ diverges as $d^{\alpha - 1}$ for $\alpha > 1$, diverges as $2\log d/\bar{\sigma}^2$ at $\alpha = 1$, and converges to $\frac{2}{\alpha(1 - \alpha)\bar{\sigma}^2}$ for $0 < \alpha < 1$ (minimized at $\alpha = 1/2$). In CRSP, $\alpha = 1$ matches $\tau_{\mathrm{hom}}(1)$ at cap-weighted variance $\bar{\sigma}_{\mathrm{cw}}^2$ to a ratio of $1.00$ in every universe. At $\alpha = 2$, Pareto cap skewness speeds up raw QV by 3.3x in Top~500 and 16.5x in All stocks relative to equal weights, yet it remains orders of magnitude slower than $0 < \alpha < 1$. At $\alpha = 0.25$ in All stocks, equal-weighted variance ($0.4536$, 5.3x cap-weighted variance $0.0848$) cuts the empirical horizon to 44\% of the homogeneous benchmark (54.8 vs.\ 124.3 years). Meanwhile, $R_d$ runs fastest on paper because $d\Gamma_t^{R_d} = \frac{1}{2}R_d(\mu_t)\Var_{\mathrm{EW}}(r_t)\,dt$ equal-weights volatile micro-caps, leaving the clock exposed to immediate shutdown if any constituent hits zero.
+
+\section{Historical Regimes, Random Periods, and Random Stock Groups}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Period (Top 500) & $\alpha = 0.25$ & $\alpha = 0.50$ & $\alpha = 0.75$ & $\alpha = 1.00$ & $\alpha = 1.50$ & $\alpha = 2.00$ & $R_{500}$ yrs \\
+\midrule
+1963--1972 & 202.1 & \textbf{169.3} & 201.9 & 295.5 & 906.7 & 2,989.4 & 59.5 \\
+1973--1982 & 150.0 & \textbf{122.7} & 143.9 & 210.1 & 694.3 & 2,760.3 & 41.6 \\
+1983--1992 & 164.4 & \textbf{131.9} & 152.9 & 223.3 & 792.4 & 3,749.7 & 42.7 \\
+1993--2002 & 78.4 & \textbf{65.8} & 76.6 & 108.3 & 335.0 & 1,405.8 & 22.6 \\
+2003--2012 & 136.6 & \textbf{114.1} & 133.9 & 193.0 & 632.6 & 2,804.0 & 38.5 \\
+2013--2024 & 166.3 & \textbf{138.6} & 160.3 & 222.1 & 605.4 & 1,967.7 & 50.5 \\
+\bottomrule
+\end{tabular}
+\caption{Top-500 worst-case calendar years $G_\alpha(u_{500})/\overline{A_\alpha}$ by decade (CRSP, 1963--2024).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_historical_regimes.pdf}
+\caption{The clock ranking is invariant across 62 years (1963--2024), while volatility crises compress horizons by 3x to 5x. Annual implied years to worst-case horizon in CRSP Top~500.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcrrrrrrr@{}}
+\toprule
+Window & $\alpha=0.50$ med [IQR] & $\alpha=1$ & $\alpha=2$ & $0.5<1$ & $0.5<2$ & $P(V>1)_{0.5}$ & $P(V>1)_{1}$ & $P(V>1)_{2}$ \\
+\midrule
+1 year & 147.6 [105.8, 184.7] & 250.3 & 3,384.6 & 100.0\% & 100.0\% & 64.8\% & 63.6\% & 55.6\% \\
+3 years & 137.3 [108.0, 163.2] & 231.8 & 2,943.9 & 100.0\% & 100.0\% & 63.2\% & 64.4\% & 62.8\% \\
+5 years & 129.3 [116.2, 152.1] & 220.3 & 2,655.9 & 100.0\% & 100.0\% & 70.4\% & 70.8\% & 73.2\% \\
+10 years & 138.4 [127.0, 152.3] & 228.5 & 2,564.8 & 100.0\% & 100.0\% & 70.4\% & 74.4\% & 81.6\% \\
+\bottomrule
+\end{tabular}
+\caption{Random multi-year Top-500 periods ($B = 250$ random month-end starts per length $L$, 1963--2024). Reports median implied calendar years, head-to-head clock win rates, and empirical frequency of terminal relative wealth $V_L^{(\alpha)} > 1$.}
+\end{table}
+
+Table~2 and Figure~3 show that $\alpha = 0.50$ beats $\alpha = 1.00$ and $\alpha = 2.00$ in every single year from 1963 to 2024, while crises compress horizons sharply (1993--2002 runs 2.6x faster than 1963--1972). Table~3 confirms that across $1,000$ random multi-year Top-500 windows ($L = 1, 3, 5, 10$ years), $\alpha = 0.50$ wins 100.0\% of head-to-head clock comparisons. Realized 10-year outperformance $P(V_{10} > 1)$ favors $\alpha = 2$ (81.6\% vs.\ 70.4\% for $\alpha = 0.50$) because mega-cap mean reversion in a closed 10-year cohort lowers Herfindahl concentration ($G_2(\mu_L) > G_2(\mu_0)$), separating realized diversity drift from worst-case clock speed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_random_groups_and_periods.pdf}
+\caption{Random stock groups ($M = 200$ per size, Panel~A) and random multi-year periods ($B = 250$ per length, Panel~B) confirm the small-$\alpha$ advantage once $d \ge 10$.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Pool / Group & $d$ & $\alpha = 0.25$ & $\alpha = 0.50$ & $\alpha = 0.75$ & $\alpha = 1.00$ & $\alpha = 2.00$ & Win $0.5 < 1$ & Win $0.5 < 2$ \\
+\midrule
+Random All CRSP ($M=200$) & 3 & 47.7 & \textbf{40.5} & 42.0 & 49.6 & 55.5 & 55.5\% & 64.0\% \\
+Random All CRSP ($M=200$) & 10 & 50.9 & \textbf{50.4} & 59.4 & 66.8 & 85.0 & 79.0\% & 83.0\% \\
+Random All CRSP ($M=200$) & 50 & \textbf{67.0} & 73.5 & 93.5 & 114.8 & 190.0 & 99.5\% & 97.5\% \\
+Random Top 500 ($M=200$) & 3 & 134.8 & 83.0 & 65.8 & 58.6 & \textbf{54.2} & 13.0\% & 19.5\% \\
+Random Top 500 ($M=200$) & 10 & 154.9 & 106.9 & \textbf{97.9} & 101.0 & 158.0 & 29.5\% & 91.0\% \\
+Random Top 500 ($M=200$) & 50 & 170.4 & \textbf{129.2} & 136.2 & 158.1 & 478.6 & 99.0\% & 100.0\% \\
+Random Top 500 ($M=200$) & 100 & 166.9 & \textbf{131.7} & 140.4 & 174.8 & 790.6 & 100.0\% & 100.0\% \\
+Random Small 501--1500 ($M=200$) & 3 & 69.4 & 41.0 & 32.9 & 30.0 & \textbf{29.2} & 1.5\% & 7.5\% \\
+Random Small 501--1500 ($M=200$) & 50 & 82.9 & 59.5 & \textbf{59.1} & 70.6 & 366.4 & 100.0\% & 100.0\% \\
+\midrule
+Size Tier Ranks 1--50 & 50 & 190.7 & \textbf{138.6} & 139.1 & 164.1 & 730.8 & -- & -- \\
+Size Tier Ranks 201--250 & 50 & 118.7 & 82.6 & \textbf{81.2} & 96.0 & 576.4 & -- & -- \\
+Size Tier Ranks 1001--1050 & 50 & 65.0 & 45.6 & \textbf{45.0} & 53.3 & 309.3 & -- & -- \\
+Sector: Tech (Top 30) & 30 & 102.1 & \textbf{88.1} & 97.9 & 118.4 & 271.9 & -- & -- \\
+Sector: Financials (Top 30) & 30 & 165.9 & 118.5 & \textbf{114.9} & 128.6 & 417.8 & -- & -- \\
+Sector: Healthcare (Top 30) & 30 & 150.7 & \textbf{117.2} & 120.2 & 138.1 & 395.5 & -- & -- \\
+Sector: Energy (Top 30) & 30 & 166.5 & \textbf{138.5} & 151.4 & 182.3 & 426.2 & -- & -- \\
+Sector: Utilities (Top 30) & 30 & 239.8 & 171.1 & \textbf{166.6} & 188.7 & 697.4 & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Median implied calendar years across random stock groups ($M = 200$ draws per design and $d$), fixed-$d = 50$ size tiers, and fixed-$d = 30$ SIC sectors (CRSP, 1963--2024).}
+\end{table}
+
+Table~4 and Figure~4A confirm the small-$d$ crossover across random baskets: $\alpha = 2$ leads at $d = 3$ inside homogeneous pools (\texttt{Top 500} and \texttt{Small 501--1500}), whereas by $d = 50$--$100$, $\alpha = 0.50$ wins 97.5\%--100.0\% of random draws in every pool. Cross-sectional regressions across the 200 random 50-stock Top-500 baskets yield $\log \tau = +2.06 + 0.00\log H(\mu_0) - 1.00\log\bar{\sigma}_{\mathrm{cw}}^2$ ($R^2 = 1.000$) at $\alpha = 1$, $\log \tau = +1.71 - 0.08\log H(\mu_0) - 0.97\log\bar{\sigma}_{\mathrm{cw}}^2$ ($R^2 = 0.983$) at $\alpha = 0.50$, and $\log \tau = +1.30 - 0.55\log H(\mu_0) - 1.11\log\bar{\sigma}_{\mathrm{cw}}^2$ ($R^2 = 0.928$) at $\alpha = 2$. At fixed $d = 50$, small caps (Ranks 1001--1050) run 3.1x faster than mega-caps (Ranks 1--50), and at fixed $d = 30$, Tech runs nearly twice as fast as Utilities. All scripts and summary outputs are archived in \path{empirical-clock-speeds/}.
+
+\end{document}
