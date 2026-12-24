@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title{\textbf{Which Volatility Clocks Guarantee Relative Arbitrage, and When Are Simple Diversity Portfolios Optimal?}}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.5pt,arc=2pt]
+\textbf{What this paper does.} Questions~2 and~3 measure market volatility with two different clocks and find opposite large-market behavior. Under raw squared weight changes (Question~2), Larsson and Ruf's simple quadratic portfolio needs horizon $1 - 1/d$, whereas the shortest guaranteed horizon stays below $2/\pi \approx 0.6366$ even with infinitely many stocks. Under the Shannon entropy clock (Question~3), Fernholz's simple entropy portfolio needs horizon $\log d$, and the gap between $\log d$ and the shortest guaranteed horizon shrinks to zero as $d$ grows. Here we embed both clocks into the full one-parameter family of power (Tsallis) volatility clocks $A_t^{(\alpha)}$ for $\alpha \in \R$, alongside general symmetric concave generators $G$, and classify four regimes across the real line. For $\alpha \le 0$ (including the equal-weighted log-return variance clock at $\alpha = 0$), no finite horizon ever guarantees relative arbitrage once Vervuurt and Karatzas's (2015) positive weight floor is dropped, because a single shrinking micro-cap can run the clock forever while total market weights remain a martingale. For every $\alpha > 0$, two-stock markets admit arbitrage immediately ($T_2(\alpha) = 0$), while markets with $d \ge 3$ stocks satisfy a universal sandwich $G_\alpha(u_d) - G_\alpha(u_2) \le T_d(\alpha) < G_\alpha(u_d)$ so static power portfolios are strictly suboptimal in every finite dimension. As $d \to \infty$, $\alpha = 1$ (Shannon entropy) is a sharp phase transition. Static diversity portfolios become asymptotically optimal ($T_d(\alpha)/G_\alpha(u_d) \to 1$) if and only if $0 < \alpha \le 1$, whereas every concentration-weighted clock $\alpha > 1$ retains a permanent, dimension-free efficiency gap. The same face-cascade construction settles Larsson and Ruf's (2021, Section~6) geometric-mean conjecture in every dimension, giving $T_2(R_2) = 0$ and $T_d(R_d) = 1/d$ for all $d \ge 3$.
+\end{tcolorbox}
+
+\section{The Question and Setup}
+
+Fix $d \ge 2$ stocks whose market-capitalization weights $\mu_t = (\mu_{1,t}, \dots, \mu_{d,t})$ evolve as a continuous semimartingale in the closed simplex $\Delta_d = \{x \in [0, 1]^d : \sum_{i=1}^d x_i = 1\}$, with open interior $\Delta_d^\circ = \{x \in (0, 1)^d : \sum_{i=1}^d x_i = 1\}$ and equal-weight center $u_d = (1/d, \dots, 1/d)$. For each real exponent $\alpha \in \R$, define the \emph{power volatility clock}
+\[
+A_t^{(\alpha)} := \frac{1}{2}\sum_{i=1}^d \int_0^t 1_{\{\mu_{i,s} > 0\}}\,\mu_{i,s}^{\alpha - 2}\,d[\mu_i]_s, \qquad t \ge 0.
+\]
+A market $\mu$ is $\alpha$-sufficiently volatile if $A_t^{(\alpha)} \ge t$ almost surely for all $t \ge 0$. Define the critical relative arbitrage horizon $T_d(\alpha) \in [0, +\infty]$ as the infimum of deadlines $T > 0$ such that every $\alpha$-sufficiently volatile market in $\Delta_d$ admits relative arbitrage with respect to the market portfolio over $[0, T]$ (with $\inf \varnothing = +\infty$).
+
+Varying $\alpha$ interpolates continuously across the clocks studied in stochastic portfolio theory:
+\begin{enumerate}
+  \item At $\alpha = 2$, the occupation-times formula gives $\int_0^t 1_{\{\mu_{i,s} = 0\}}\,d[\mu_i]_s = 0$, and therefore $A_t^{(2)} = \frac{1}{2}\sum_{i=1}^d [\mu_i]_t = \frac{1}{2}A_t$ equals half the raw quadratic-variation clock of Larsson and Ruf (2021), giving $T_d(2) = \frac{1}{2}M_d$ from Questions~1 and~2.
+  \item At $\alpha = 1$, $A_t^{(1)} = \frac{1}{2}\sum_{i=1}^d \int_0^t 1_{\{\mu_{i,s} > 0\}}\,\mu_{i,s}^{-1}\,d[\mu_i]_s = A_t^H$ is the Shannon entropy clock of Larsson and Ruf (2021, Definition~6.1), giving $T_d(1) = T_d$ from Question~3.
+  \item For $0 < \alpha < 1$, $A_t^{(\alpha)}$ weights small-cap variation by $\mu_{i,s}^{\alpha - 2}$ and matches the additive compensator clock of Fernholz's (2002) diversity-$p$ family ($p = \alpha$).
+  \item At $\alpha = 0$, on $\Delta_d^\circ$, $A_t^{(0)} = \frac{1}{2}\sum_{i=1}^d \int_0^t \mu_{i,s}^{-2}\,d[\mu_i]_s = \frac{1}{2}\sum_{i=1}^d [\log \mu_i]_t$ sums log-weight quadratic variations equally across firms regardless of market share.
+\end{enumerate}
+
+For $\alpha > 0$, the associated normalized \emph{Tsallis diversity generator} on $\Delta_d$ is
+\[
+G_\alpha(x) := \begin{cases}
+  \dfrac{1 - \sum_{i=1}^d x_i^\alpha}{\alpha(\alpha - 1)}, & \alpha > 0,\; \alpha \ne 1, \\[10pt]
+  -\sum_{i=1}^d x_i \log x_i, & \alpha = 1,
+\end{cases}
+\]
+with $0^\alpha = 0$ and $0 \log 0 = 0$. On every open face $\Delta_I^\circ = \{x \in \Delta_d : x_i > 0 \iff i \in I\}$, $-\partial_{ij}^2 G_\alpha(x) = \delta_{ij} x_i^{\alpha - 2}$ ($i, j \in I$), $\min_{\Delta_d} G_\alpha = 0$ at the corners, and $\max_{\Delta_d} G_\alpha = G_\alpha(u_d)$, where $G_\alpha(u_d) = \frac{1 - d^{1 - \alpha}}{\alpha(\alpha - 1)}$ for $\alpha \ne 1$ and $G_1(u_d) = \log d$. When a deflator exists (or $\mu_t \in \Delta_d^\circ$, and unconditionally for $\alpha \ge 2$), additive functional generation by $G_\alpha$ (Karatzas and Ruf 2017, Proposition~4.3 and Theorem~5.1; Fernholz, Karatzas, and Ruf 2018, Corollary~4.4) produces a model-free long-only strategy guaranteeing strong relative arbitrage at every deadline $T > G_\alpha(u_d)$. More generally, following Larsson and Ruf (2021, Definition~6.1), for any nonnegative continuous concave generator $G : \Delta_d \to [0, \infty)$ that is $C^2$ on $\Delta_d^\circ$ (and on open subfaces where $G$ is nonconstant) with $\min_{\Delta_d} G = 0$, we denote by $T_d(G)$ the critical horizon under the compensator clock $\Gamma^G(t) \ge t$ for all $t \ge 0$.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Clock family & $d = 2$ & Finite-$d$ regime ($d \ge 3$) & $\lim_{d \to \infty} T_d(\alpha)/G_\alpha(u_d)$ \\
+\midrule
+$\alpha \le 0$ (log-var., neg.\ div.) & $+\infty$ & $T_d(\alpha) = +\infty$ (even on $\Delta_d^\circ$) & Fails without $\mu_{i,t} \ge \varphi > 0$ \\
+$0 < \alpha < 1$ (Fernholz div.-$p$) & $0$ & $G_\alpha(u_d) - G_\alpha(u_2) \le T_d(\alpha) < G_\alpha(u_d)$ & $1$ (rate $O(d^{\alpha - 1})$) \\
+$\alpha = 1$ (Shannon entropy, Q3) & $0$ & $\log(d/2) \le T_d(1) < \log d$ & $1$ (rate $\tilde{\Theta}(1/\log d)$) \\
+$\alpha > 1$ (concentration clocks) & $0$ & $G_\alpha(u_d) - G_\alpha(u_2) \le T_d(\alpha) \le G_\alpha(u_d) - c(\alpha)$ & $< 1$ ($2/\pi$ under Q2 at $\alpha = 2$) \\
+$R_d(x) = \prod_{i=1}^d x_i^{1/d}$ & $0$ & $T_d(R_d) = 1/d$ (exact for all $d \ge 3$) & $1$ (exact for every $d \ge 3$) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of critical relative arbitrage horizons across power volatility clocks and the geometric-mean generator.}
+\end{table}
+
+\section{\texorpdfstring{Explosion Below $\alpha = 0$ and Two-Stock Collapse Above $\alpha = 0$}{Explosion Below alpha = 0 and Two-Stock Collapse Above alpha = 0}}
+
+Vervuurt and Karatzas (2015, Theorem~1) show that negative-parameter diversity portfolios ($p < 0$) achieve long-horizon relative arbitrage under uniform ellipticity when market weights satisfy a strict no-failure floor $\min_i \mu_{i,t} > \varphi > 0$. Dropping that uniform floor creates an immediate explosion at $\alpha = 0$.
+
+\begin{theorem}[Sharp boundary at $\alpha = 0$ and two-stock collapse]\label{thm:alpha0}
+\begin{enumerate}
+  \item For every $\alpha \le 0$ and every dimension $d \ge 2$, $T_d(\alpha) = +\infty$. Specifically, there exists a continuous bounded martingale $\mu_t \in \Delta_d^\circ$ starting at $\mu_0 = u_d$ with strictly positive weights for all $t \ge 0$ and $A_t^{(\alpha)} = t$ for all $t \ge 0$, admitting no relative arbitrage on $[0, T]$ for any $T < \infty$.
+  \item For $d = 2$ stocks and every $\alpha > 0$, $T_2(\alpha) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1 ($\alpha \le 0$, $d \ge 2$).} Set $c = 2/d \in (0, 1]$. Freeze $\mu_{3,t} \equiv \dots \equiv \mu_{d,t} \equiv 1/d$ when $d \ge 3$, and set $\mu_{1,t} = X_t$, $\mu_{2,t} = c - X_t$, where $X_0 = c/2 = 1/d$. On $[0, c]$, define
+\[
+\sigma_\alpha(x) := \frac{\sqrt{2}\,x^p(c - x)^p}{\sqrt{x^{2p} + (c - x)^{2p}}}, \qquad p := 1 - \frac{\alpha}{2} \ge 1,
+\]
+with $\sigma_\alpha(0) = \sigma_\alpha(c) = 0$. Since $x^{2p} + (c - x)^{2p} \ge 2^{1 - 2p}c^{2p} > 0$ on $[0, c]$ and $p \ge 1$, $\sigma_\alpha \in C^1([0, c])$ is globally Lipschitz and satisfies $0 < \sigma_\alpha(x) \le \sqrt{2}\,c^{p - 1}\min(x, c - x)$ on $(0, c)$. The SDE $dX_t = \sigma_\alpha(X_t)\,dW_t$ with $X_0 = c/2$ therefore has a unique global strong solution in $[0, c]$. For $0 < \varepsilon < c/2$ and $\tau_\varepsilon = \inf\{t \ge 0 : X_t \notin (\varepsilon, c - \varepsilon)\}$, applying It\^o's formula to $L(x) := -\log x - \log(c - x) \ge -2\log(c/2)$ yields
+\[
+\E\bigl[L(X_{t \wedge \tau_\varepsilon})\bigr] = L(c/2) + \frac{1}{2}\E\!\left[\int_0^{t \wedge \tau_\varepsilon} \sigma_\alpha(X_s)^2\left(\frac{1}{X_s^2} + \frac{1}{(c - X_s)^2}\right)ds\right] \le L(c/2) + 2c^{2p - 2}t.
+\]
+Since $L(X_{t \wedge \tau_\varepsilon}) = -\log\varepsilon - \log(c - \varepsilon) \to +\infty$ on $\{\tau_\varepsilon \le t\}$, Markov's inequality forces $\PP(\tau_\varepsilon \le t) \to 0$ as $\varepsilon \downarrow 0$, so $X_t \in (0, c)$ and $\mu_t \in \Delta_d^\circ$ for all $t \ge 0$ almost surely. Direct substitution gives $dA_t^{(\alpha)} = \frac{1}{2}(X_t^{-2p} + (c - X_t)^{-2p})\sigma_\alpha(X_t)^2\,dt = dt$, while the bounded martingale property of $\mu$ under $P$ makes every nonnegative-wealth self-financing value process $V_t = 1 + \int_0^t \theta_s \cdot d\mu_s \ge 0$ a $P$-supermartingale with $\E_P[V_T] \le 1$, ruling out relative arbitrage for every $T < \infty$.
+
+\emph{Part~2 ($d = 2$, $\alpha > 0$).} Fix $T > 0$ and suppose some two-stock market $\mu = (\mu_1, 1 - \mu_1)$ with $A_t^{(\alpha)} \ge t$ admitted no relative arbitrage on $[0, T]$. By Delbaen and Schachermayer (1995, Theorem~1.4; Larsson and Ruf 2021, Theorem~3.1), there exists $Q \sim P$ on $\mathcal{F}_T$ under which $X_t = \mu_{1,t}$ is a continuous $[0, 1]$-valued martingale with $X_0 \in (0, 1)$ and $A_T^{(\alpha)} \ge T$. Setting $\tau_s := \inf\{t \in [0, T] : A_t^{(\alpha)} > s\} \wedge T$ ($s \in [0, T]$), whenever $\tau_{s-} < \tau_s$ the clock increment vanishes on $[\tau_{s-}, \tau_s]$; positivity of $x^{\alpha - 2} + (1 - x)^{\alpha - 2}$ on $(0, 1)$ together with $\int_{\tau_{s-}}^{\tau_s} 1_{\{X_u \in \{0, 1\}\}}\,d[X]_u = 0$ implies $[X]_{\tau_s} = [X]_{\tau_{s-}}$, so $Y_s := X_{\tau_s}$ is a continuous $[0, 1]$-valued $Q$-martingale on $[0, T]$ with $A_s^{(\alpha)}(Y) = s$. Because $\{0, 1\}$ are absorbing for bounded $[0, 1]$-valued martingales, $\zeta := \inf\{s \in [0, T] : Y_s \in \{0, 1\}\}$ must satisfy $Q(\zeta < T) = 0$. Yet on $[0, \zeta)$, $d[Y]_s = \tilde{\sigma}_\alpha(Y_s)^2\,ds$ with $\tilde{\sigma}_\alpha(y)^2 = 2/(y^{\alpha - 2} + (1 - y)^{\alpha - 2})$, which scales as $2y^{2 - \alpha}$ ($0 < \alpha < 2$), $1$ ($\alpha = 2$), or $2$ ($\alpha > 2$) as $y \downarrow 0$. For every $\alpha > 0$, Feller's accessibility integral $\int_0^{1/2} y\,\tilde{\sigma}_\alpha(y)^{-2}\,dy < \infty$ converges at both endpoints, so $Q(\zeta < T) > 0$ (Karatzas and Shreve 1991, Section~5.5), a contradiction.
+\end{proof}
+
+\section{Universal Face-Cascade Sandwich and the Geometric-Mean Horizon}
+
+Let $\mathcal{G}_{\mathrm{sym}}$ denote the class of permutation-symmetric continuous concave functions $G : \Delta_d \to [0, \infty)$ with $\min_{\Delta_d} G = 0$ that are $C^2$ on the relative interior $\Delta_I^\circ$ of each face with $|I| \ge 2$ and satisfy $g_x = -D^2(G|_{\Delta_I^\circ})(x) > 0$ on the face tangent space $E_I = \{q \in \R^d : \sum_{i \in I} q_i = 0\}$ with $q_j = 0$ for $j \notin I$. Write $u_2 = (1/2, 1/2, 0, \dots, 0)$.
+
+\begin{theorem}[Face-cascade sandwich and geometric-mean horizon]\label{thm:sandwich}
+\begin{enumerate}
+  \item For every dimension $d \ge 3$ and every $G \in \mathcal{G}_{\mathrm{sym}}$,
+  \[
+  G(u_d) - G(u_2) \;\le\; T_d(G) \;\le\; G(u_d).
+  \]
+  \item For the geometric-mean generator $R_d(x) = \prod_{i=1}^d x_i^{1/d}$ under $\Gamma^{R_d}(t) \ge t$ (Larsson and Ruf 2021, Section~6),
+  \[
+  T_d(R_d) = \begin{cases} 0, & d = 2, \\[4pt] \dfrac{1}{d}, & d \ge 3. \end{cases}
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bounds.} If no relative arbitrage exists on $[0, T]$, FTAP gives $Q \sim P$ on $\mathcal{F}_T$ making $\mu$ a bounded $Q$-martingale, so $G(\mu_t) + \Gamma^G(t)$ is a bounded $Q$-martingale (Karatzas and Ruf 2017, Theorem~3.6(iii) and Remark~3.3; for $G_\alpha$ and $R_d$, the same expectation identity follows directly from $C^2$ It\^o's formula on shifted or interior-stopped processes and monotone convergence). Hence $T \le \E_Q[\Gamma^G(T)] = G(\mu_0) - \E_Q[G(\mu_T)] \le G(u_d)$, proving $T_d(G) \le G(u_d)$ and $T_d(R_d) \le 1/d$.
+
+\emph{Part~1 lower bound ($G \in \mathcal{G}_{\mathrm{sym}}$, $d \ge 3$).} Fix $\delta_1, \dots, \delta_{d-2} > 0$ and start at $X_0 = u_d$, $T_0 = 0$. At stage $r \in \{1, \dots, d - 2\}$, if $|I(X_{T_{r-1}})| \le 2$ set $T_r = T_{r-1}$; otherwise pick the three smallest active indices $i_1 < i_2 < i_3$ in $I(X_{T_{r-1}})$ with sum $s > 0$ and freeze the other $d - 3$ coordinates. On $\{X_{i_1, T_{r-1}} = X_{i_2, T_{r-1}} = X_{i_3, T_{r-1}} = s/3\}$, run a symmetric two-coordinate split
+\[
+dX_{i_1,t} = -dX_{i_2,t} = \sqrt{2 / g_{X_t}[e_{i_1} - e_{i_2}, e_{i_1} - e_{i_2}]}\,dW_t
+\]
+until $|X_{i_1, \tilde{T}_{r-1}} - s/3| = \varepsilon_r$ chosen small enough that $G(X_{\tilde{T}_{r-1}}) \ge G(X_{T_{r-1}}) - \delta_r$ while $A_{\tilde{T}_{r-1}}^G - A_{T_{r-1}}^G = \tilde{T}_{r-1} - T_{r-1} \ge 0$ (otherwise $\tilde{T}_{r-1} = T_{r-1}$). Next, on the open triangular slice $\Delta_{3,s}^\circ$, define the skew-gradient
+\[
+b(x) := (\partial_{i_3}G(x) - \partial_{i_2}G(x))\,e_{i_1} + (\partial_{i_1}G(x) - \partial_{i_3}G(x))\,e_{i_2} + (\partial_{i_2}G(x) - \partial_{i_1}G(x))\,e_{i_3},
+\]
+which satisfies $\sum_m b_m(x) = \nabla G(x) \cdot b(x) = 0$. By symmetry and strict concavity on $E_I$, $b(x) \ne 0$ everywhere on $U_s := \Delta_{3,s}^\circ \setminus \{(s/3, s/3, s/3)\}$. Because $\ell_0 := G(X_{\tilde{T}_{r-1}}) < G(c_s)$, each compact set $K_m := \{y \in \Delta_{3,s} : \min(y_1, y_2, y_3) \ge 1/m,\; G(y) \le \ell_0\} \subset U_s$ admits a solution to $dX_t = \sigma(X_t)\,dW_t$ with $\sigma(x) = \sqrt{2}\,b(x)/\sqrt{g_x[b(x), b(x)]}$ up to its exit time $\tau_m$, satisfying $G(X_t) = \ell_0 - (t - \tilde{T}_{r-1})$ and $A_t^G - A_{\tilde{T}_{r-1}}^G = t - \tilde{T}_{r-1}$. Thus $X$ exits $K_m$ only where $\min(X_{i_1}, X_{i_2}, X_{i_3}) = 1/m$, and $\tau_m - \tilde{T}_{r-1} \le \ell_0$. As $m \to \infty$, $\tau_m \uparrow T_r < \infty$, Doob's upcrossing inequality guarantees the almost-sure left limit $X_{T_r} = \lim_{t \uparrow T_r} X_t$ with $\min(X_{i_1,T_r}, X_{i_2,T_r}, X_{i_3,T_r}) = 0$, $|I(X_{T_r})| \le |I(X_{T_{r-1}})| - 1$, and $T_r - \tilde{T}_{r-1} = G(X_{\tilde{T}_{r-1}}) - G(X_{T_r})$. After $d - 2$ stages, $|I(X_{T_{d-2}})| \le 2$, so $G(X_{T_{d-2}}) \le G(u_2)$ and $T_{d-2} \ge G(u_d) - G(u_2) - \sum_{r=1}^{d-2}\delta_r =: S$ almost surely, with $A_t^G(X) = t$ on $[0, S]$. Speeding up time by $1 + \varepsilon$ on $[0, S/(1 + \varepsilon)]$ creates an $\varepsilon S/(1 + \varepsilon)$ clock buffer that lets an exponential pull toward $u_d$ followed by a circular interior diffusion $\bar{\mu}_t + \frac{r_0}{4}(\cos(CB_t)\,v_1 + \sin(CB_t)\,v_2)$ extend the market to all $t \ge 0$ with $A_t^G \ge t$. Letting $\varepsilon, \delta_r \downarrow 0$ yields $T_d(G) \ge G(u_d) - G(u_2)$.
+
+\emph{Part~2 (geometric mean $R_d$).} At $d = 2$, $R_2(x, 1-x) = \sqrt{x(1-x)}$ has unit-clock volatility $\tilde{\sigma}(x)^2 = 8x^{3/2}(1-x)^{3/2}$ with $\int_0^{1/2} x\,\tilde{\sigma}(x)^{-2}\,dx < \infty$, so $T_2(R_2) = 0$ as in Theorem~\ref{thm:alpha0}(2) (cf.\ Fernholz, Karatzas, and Ruf 2018, Proposition~5.13). For $d \ge 3$, set $p = 1/d \in (0, 1/3]$. For $x \in \Delta_d^\circ$ and any nonzero three-coordinate tangent $q = (q_1, q_2, q_3, 0, \dots, 0)$ with $q_1 + q_2 + q_3 = 0$, writing $u_i = q_i/x_i$ gives
+\[
+\begin{aligned}
+\frac{-D^2 R_d(x)[q, q]}{R_d(x)}
+  &= p\sum_{i=1}^3 u_i^2 - p^2\left(\sum_{i=1}^3 u_i\right)^2 \\
+  &= p(1 - 3p)\sum_{i=1}^3 u_i^2 + p^2\bigl[(u_1 - u_2)^2 + (u_2 - u_3)^2 + (u_3 - u_1)^2\bigr] > 0,
+\end{aligned}
+\]
+because $1 - 3p \ge 0$ and $u_1 = u_2 = u_3 = c$ forces $0 = \sum_{i=1}^3 q_i = c(x_1 + x_2 + x_3)$, hence $q = 0$. Running Stage~1 alone on $(X_1, X_2, X_3)$ from $u_d$ while freezing $X_4 = \dots = X_d = 1/d$ stays inside $\Delta_d^\circ$ until $\min(X_1, X_2, X_3) = 0$ at $T_1$, where $R_d(X_{T_1}) = 0$ immediately. Thus $T_1 \ge 1/d - \delta_1$ almost surely, and stopping at $S = 1/d - 2\delta_1$ before extending via the circular interior diffusion proves $T_d(R_d) = 1/d$ for every $d \ge 3$.
+\end{proof}
+
+\section{\texorpdfstring{Strict Finite-$d$ Gap and Large-$d$ Phase Transition at $\alpha = 1$}{Strict Finite-d Gap and Large-d Phase Transition at alpha = 1}}
+
+\begin{theorem}[Unified exponential upper bound and large-$d$ optimality for $0 < \alpha \le 1$]\label{thm:subentropic}
+For every dimension $d \ge 3$ and every $\alpha \in (0, 1]$,
+\[
+G_\alpha(u_d) - G_\alpha(u_2) \;\le\; T_d(\alpha) \;<\; T_d(\alpha) + G_\alpha(u_2)\exp\bigl(1 - \tfrac{2}{d} - 2T_d(\alpha)\bigr) \;\le\; G_\alpha(u_d),
+\]
+and $\lim_{d \to \infty} T_d(\alpha)/G_\alpha(u_d) = 1$ (with polynomial convergence rate $1 - T_d(\alpha)/G_\alpha(u_d) = O(d^{\alpha - 1})$ for $0 < \alpha < 1$).
+\end{theorem}
+
+\begin{proof}
+The lower bound and $T_d(\alpha)/G_\alpha(u_d) \ge 1 - G_\alpha(u_2)/G_\alpha(u_d) \to 1$ follow from Theorem~\ref{thm:sandwich}(1). For the upper bound, write $Q(x) = 1 - \sum_{i=1}^d x_i^2$. First, for $0 < \alpha < 1$ and $u \in [-1, 1]$, the binomial series $(1 \pm u)^\alpha = 1 \pm \alpha u - \sum_{k \ge 2} c_k(\pm u)^k$ has $c_k > 0$, so $(1 + u)^\alpha + (1 - u)^\alpha = 2 - 2\sum_{m \ge 1} c_{2m}u^{2m} \ge 2 - (2 - 2^\alpha)u^2$, giving $G_\alpha(p, 1 - p) \ge 4G_\alpha(u_2)p(1 - p)$ for $p = (1 + u)/2$ (which also holds at $\alpha = 1$). Merging two positive coordinates $(a, b) \mapsto (a + b, 0)$ drops $Q$ by $2ab$ and drops $G_\alpha$ by $(a + b)^\alpha G_\alpha(\frac{a}{a+b}, \frac{b}{a+b}) \ge 2G_\alpha(u_2)(2ab)(a + b)^{\alpha - 2} \ge 2G_\alpha(u_2)(2ab)$ since $a + b \le 1$ and $\alpha - 2 < 0$; iterating $d - 1$ merges yields $G_\alpha(x) \ge 2G_\alpha(u_2)Q(x)$ on $\Delta_d$.
+
+Second, for any continuous $\Delta_d$-valued martingale $X$ on $[0, T]$ from an arbitrary $x_0 \in \Delta_d$ with $A_t^{(\alpha)}(X) = t$, $X_{i,s}^{\alpha - 2} \ge X_{i,s}^{-1}$ gives $\sum_{i : X_{i,s} > 0} X_{i,s}^{-1}\,d[X_i]_s \le 2\,ds$. For any tangent vector $v$ ($\sum_i v_i = 0$, $v_i = 0$ if $x_i = 0$), whitening $w_i = v_i/\sqrt{x_i} \perp u = \sqrt{x}$ gives $|v|^2 = w^\top(P\diag(x)P)w$ where $P = I - uu^\top$ shares nonzero eigenvalues with $\diag(x) - xx^\top$. For $|z| = 1$, $z^\top(\diag(x) - xx^\top)z = \Var_x(z_J) \le \min(1/2, Q(x))$ by trace and Popoviciu's inequality on $[\min_i z_i, \max_i z_i]$ (length $\le \sqrt{2}$). Thus $\sum_{i=1}^d d[X_i]_s \le \min(1, 2Q(X_s))\,ds$, so $m(t) = \E[Q(X_t)]$ satisfies $m(s) - m(t) \le \int_s^t \min(1, 2m(r))\,dr$ from $q_0 = Q(x_0)$, yielding $m(T) \ge \Phi(q_0, T)$ where $\Phi(q, T) = \frac{1}{2}e^{2q - 1 - 2T}$ ($q \ge 1/2$) and $qe^{-2T}$ ($q < 1/2$), and hence $T + 2G_\alpha(u_2)\Phi(q_0, T) \le G_\alpha(x_0)$.
+
+Third, set $\Psi(T) := T + G_\alpha(u_2)e^{1 - 2/d - 2T}$. Monotonicity of $t \mapsto (t^{1-\alpha} - 1)/\log t$ gives $G_\alpha(u_2) \le \frac{\log 2}{\log d}G_\alpha(u_d)$, so $\Psi(0) \le \frac{\log 2}{\log d}e^{1 - 2/d}G_\alpha(u_d) < G_\alpha(u_d)$ ($d \ge 3$). Strict convexity of $\Psi$ yields $\{T \ge 0 : \Psi(T) \le G_\alpha(u_d)\} = [0, T^*]$, and at $T_0 = G_\alpha(u_d) - 1/4$, writing $w = G_\alpha(u_3) \ge \log 3 > 1/2$ gives $2G_\alpha(u_2)e^{1 - 2/d - 2T_0} \le \frac{2\log 2}{\log 3}we^{5/6 - 2w} \le \frac{2\log 2}{9}e^{5/6} < 1/2$, so $T^* > T_0$. If $T > T^*$, then $2G_\alpha(u_2)e^{1 - 2/d - 2T} < 1/2$; combining $\partial_q\Phi(q, T) \le e^{1 - 2/d - 2T}$ with concavity of $G_\alpha - \frac{1}{2}Q$ ($-\partial_{ii}^2(G_\alpha - \frac{1}{2}Q) = x_i^{\alpha - 2} - 1 \ge 0$, maximized at $u_d$) gives $2G_\alpha(u_2)(\Phi(Q(u_d), T) - \Phi(q_0, T)) \le \frac{1}{2}(Q(u_d) - q_0) \le G_\alpha(u_d) - G_\alpha(x_0)$, forcing $\Psi(T) \le G_\alpha(u_d)$, a contradiction. Hence $T_d(\alpha) \le T^*$ and $\Psi(T_d(\alpha)) \le G_\alpha(u_d)$.
+\end{proof}
+
+\begin{theorem}[Permanent dimension-free inefficiency gap for every $\alpha > 1$]\label{thm:superentropic}
+\begin{enumerate}
+  \item For every $\alpha > 1$, define $r_{\ast}(\eta; \alpha) := 4\eta^2 + \frac{2^\alpha\eta^\alpha}{\alpha(\alpha - 1)}$ for $\eta \in (0, 1/4]$ and
+  \[
+  c(\alpha) := \sup_{\eta \in (0, 1/4]} \left[\frac{1 - (1 - \eta)^{\alpha - 1}}{\alpha(\alpha - 1)} - r_{\ast}(\eta; \alpha)\right] > 0.
+  \]
+  Then $G_\alpha(u_d) - T_d(\alpha) \ge c(\alpha) > 0$ for every dimension $d \ge 3$, and consequently
+  \[
+  2^{1 - \alpha} \;\le\; \liminf_{d \to \infty} \frac{T_d(\alpha)}{G_\alpha(u_d)} \;\le\; \limsup_{d \to \infty} \frac{T_d(\alpha)}{G_\alpha(u_d)} \;\le\; 1 - \alpha(\alpha - 1)\,c(\alpha) \;<\; 1.
+  \]
+  \item For every $\alpha \ge 2$ and $d \ge 3$, $A_t^{(\alpha)} \le \frac{1}{2}A_t$ implies $T_d(\alpha) \le \frac{1}{2}M_d \le \frac{1}{2}B_d < \frac{1}{\pi}$, where $B_d = \frac{\sqrt{1 - 2/d}}{\arccos(-1/(d-1))}$, so $\limsup_{d \to \infty} T_d(\alpha)/G_\alpha(u_d) \le \alpha(\alpha - 1)/\pi$ whenever $\alpha \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\frac{1 - (1 - \eta)^{\alpha - 1}}{\alpha(\alpha - 1)} \ge m_\alpha\eta$ with $m_\alpha := \frac{1}{\alpha}\min(1, (3/4)^{\alpha - 2}) > 0$, evaluating at $\eta_{\#}(\alpha) := \min(\frac{1}{4}, \frac{m_\alpha}{16}, (\frac{\alpha(\alpha - 1)m_\alpha}{4 \cdot 2^\alpha})^{1/(\alpha - 1)})$ yields $c(\alpha) \ge \frac{1}{2}m_\alpha\eta_{\#}(\alpha) > 0$ for every $\alpha > 1$. Fix $d \ge 3$, $\eta \in (0, 1/4]$, and any continuous $\Delta_d$-valued martingale $X$ on $[0, T]$ from $x_0 \in \Delta_d$ with $A_t^{(\alpha)}(X) = t$. If $T \le r_{\ast}(\eta; \alpha)$, $1 - \eta \ge 3/4 > 1/d$ immediately gives $G_\alpha(u_d) - T > \frac{1 - (1 - \eta)^{\alpha - 1}}{\alpha(\alpha - 1)} - r_{\ast}(\eta; \alpha)$. Assume $T > r_{\ast}(\eta; \alpha)$ and set $\tau := \inf\{t \in [0, T] : \max_i X_{i,t} \ge 1 - \eta\} \wedge T$.
+
+Suppose $E := \{\tau < T - r_0\}$ had $\PP(E) > 0$ for some $r_0 \in (r_{\ast}(\eta; \alpha), T]$. On $E$, let $I$ be the unique index with $X_{I,\tau} = 1 - \eta_0 \ge 1 - \eta > 1/2$ ($\eta_0 \in (0, \eta]$, since $\eta_0 = 0$ absorbs $X$ at $e_I$), track $Z_t := 1 - X_{I,t}$ ($Z_\tau = \eta_0$), and stop at $\sigma := \inf\{t \in [\tau, \tau + r_0] : Z_t \ge 2\eta_0\} \wedge (\tau + r_0)$ on $E$ ($\sigma = \tau$ on $E^c$). By Bernoulli's inequality, $G_\alpha(X_\tau) \le \frac{1 - (1 - \eta_0)^\alpha}{\alpha(\alpha - 1)} \le \frac{\eta_0}{\alpha - 1}$. At $\sigma$, $0 \le Z_\sigma \le 2\eta_0 \le 1/2$, $\sum_{j \ne I} X_{j,\sigma}^\alpha \le Z_\sigma^\alpha$, and Taylor's remainder $(1 - z)^\alpha = 1 - \alpha z + \alpha(\alpha - 1)\int_0^z (z - u)(1 - u)^{\alpha - 2}\,du \le 1 - \alpha z + \alpha(\alpha - 1)z^2$ on $[0, 1/2]$ (since $(1 - u)^{\alpha - 2} \le \max(1, 2^{2 - \alpha}) \le 2$) gives $G_\alpha(X_\sigma) \ge \frac{Z_\sigma}{\alpha - 1} - Z_\sigma^2 - \frac{Z_\sigma^\alpha}{\alpha(\alpha - 1)}$. Because $\E[Z_\sigma \mid \mathcal{F}_\tau] = \eta_0$ cancels $\frac{\eta_0}{\alpha - 1}$ identically while $Z_\sigma^2 \le (2\eta_0)Z_\sigma$ and $Z_\sigma^\alpha \le (2\eta_0)^{\alpha - 1}Z_\sigma$, optional sampling yields $\E[\sigma - \tau \mid \mathcal{F}_\tau] = G_\alpha(X_\tau) - \E[G_\alpha(X_\sigma) \mid \mathcal{F}_\tau] \le 2\eta_0^2 + \frac{2^{\alpha - 1}\eta_0^\alpha}{\alpha(\alpha - 1)} \le \frac{1}{2}r_{\ast}(\eta; \alpha)$ on $E$, whereas Markov's inequality $\PP(Z_\sigma \ge 2\eta_0 \mid \mathcal{F}_\tau) \le 1/2$ forces $\E[\sigma - \tau \mid \mathcal{F}_\tau] \ge \frac{1}{2}r_0 > \frac{1}{2}r_{\ast}(\eta; \alpha)$ on $E$, a contradiction.
+
+Thus $\tau \ge t_{\ast} := T - r_{\ast}(\eta; \alpha)$ almost surely, so $\max_i X_{i,t_{\ast}} \le 1 - \eta$, $\sum_{i=1}^d X_{i,t_{\ast}}^\alpha \le (1 - \eta)^{\alpha - 1}$, and $T - r_{\ast}(\eta; \alpha) = t_{\ast} = G_\alpha(x_0) - \E[G_\alpha(X_{t_{\ast}})] \le G_\alpha(u_d) - \frac{1 - (1 - \eta)^{\alpha - 1}}{\alpha(\alpha - 1)}$, proving Part~1. Part~2 follows from $\mu_{i,s}^{\alpha - 2} \le 1$ on $\{\mu_{i,s} > 0\}$ for $\alpha \ge 2$ and Question~2 Theorem~2.
+\end{proof}
+
+\section{Lean 4 Formalization and Verification Scope}
+
+The Lean~4 module \texttt{lean/RelativeArbitrage/DiversityClocks.lean} compiles with zero \texttt{sorry} under \texttt{lake build}. Over exact rationals \texttt{Rat}, it machine-checks eight deterministic cores of Theorems~\ref{thm:alpha0}--\ref{thm:superentropic}:
+\begin{enumerate}
+  \item \texttt{alpha0\_sigma\_linear\_envelope}: the $\alpha = 0$ Lipschitz envelope $2x^2y^2 \le 2x^2(x^2 + y^2)$;
+  \item \texttt{level\_set\_tangent\_sum\_and\_orthogonality}: zero-sum and gradient-orthogonality of $b(x)$;
+  \item \texttt{geom\_mean\_three\_tangent\_concavity} and \texttt{geom\_mean\_three\_tangent\_strict}: the sum-of-squares decomposition and strict positivity of $-D^2 R_d[q, q]/R_d$ for $0 < p \le 1/3$ ($d \ge 3$);
+  \item \texttt{popoviciu\_finite\_variance\_bound}: the discrete Popoviciu variance bound in arbitrary finite dimension;
+  \item \texttt{optional\_sampling\_linear\_cancellation} and \texttt{markov\_stopping\_contradiction}: the linear diversity cancellation and two-stopping-time contradiction in Theorem~\ref{thm:superentropic};
+  \item \texttt{herfindahl\_universal\_gap\_certificate}: the rational witness $c(2) \ge 1/96 > 0$ at $\eta = 1/24$.
+\end{enumerate}
+All inequalities and numerical tables are independently checked in \path{diversity-clocks/verify.py}. Continuous-time SDE existence, Feller boundary accessibility, Bouleau-Yor occupation-time support, and Doob's upcrossing left-limit argument remain paper proofs.
+
+\section*{References}
+\begin{itemize}
+  \item F. Delbaen and W. Schachermayer (1995). \emph{The existence of absolutely continuous local martingale measures}. Annals of Applied Probability 5, 926--945.
+  \item E. R. Fernholz (2002). \emph{Stochastic Portfolio Theory}, Springer.
+  \item E. R. Fernholz, I. Karatzas, and J. Ruf (2018). \emph{Volatility and Arbitrage}. Annals of Applied Probability 28, 378--417.
+  \item I. Karatzas and J. Ruf (2017). \emph{Trading strategies generated by Lyapunov functions}. Finance and Stochastics 21, 753--787.
+  \item I. Karatzas and S. E. Shreve (1991). \emph{Brownian Motion and Stochastic Calculus}, 2nd ed., Springer.
+  \item M. Larsson and J. Ruf (2021). \emph{Relative Arbitrage: Sharp Time Horizons and Motion by Curvature}. Mathematical Finance 31, 885--906 (arXiv:2003.13601v2).
+  \item S. Pal (2019). \emph{Exponentially concave functions and high dimensional stochastic portfolio theory}. Stochastic Processes and their Applications 129, 3116--3128.
+  \item S. Pal and T.-K. L. Wong (2018). \emph{Exponentially concave functions and a new information geometry}. Annals of Probability 46, 1070--1113.
+  \item A. Vervuurt and I. Karatzas (2015). \emph{Diversity-weighted portfolios with negative parameter}. Annals of Finance 11, 411--432.
+\end{itemize}
+
+\end{document}
