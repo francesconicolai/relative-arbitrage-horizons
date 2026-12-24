@@ -47,9 +47,24 @@ If the martingale can survive after $B_d$, we could inflate it slower, so its sq
 
 ### 3. What changes when volatility is measured by Shannon entropy? ([q3-entropy-horizons/](q3-entropy-horizons/))
 
-**Question.** In real equity markets, small-cap stocks move much faster in percentage terms than mega-caps. Larsson and Ruf ask what the critical horizon $T_d$ becomes when volatility is measured by the Shannon entropy clock $A_t^H = \frac{1}{2}\sum_i \int_0^t \frac{1_{\{\mu_i > 0\}}}{\mu_i}\,d[\mu_i]_s \ge t$ (which weights variance inversely by market weight), and how close $T_d$ stays to the classical entropy bound $\log d$.
+**Question.** In real equity markets, small-cap stocks move much faster in percentage terms than mega-caps. Larsson and Ruf (2021) ask what happens when volatility is measured by the Shannon entropy clock $A_t^H = \frac{1}{2}\sum_i \int_0^t \frac{1_{\{\mu_i > 0\}}}{\mu_i}\,d[\mu_i]_s \ge t$.
 
-**Proposed result.** The critical horizon $T_d$ is uniquely characterized by a face-by-face geometric flow governed by the Fisher-Rao metric and can be approximated arbitrarily closely by a finite binary splitting game. For three stocks, a computer-verified polynomial certificate tightens the classical interval $[\log(3/2), \log 3] \approx [0.4055, 1.0986]$ to $0.5415 < T_3 < 0.9461$. As the number of stocks grows, the gap $\log d - T_d$ shrinks to zero at rate $O(1/\log d)$.
+**Proposed result.** Quadratic variation, treats a small cap going from 0.5% to 1% the same as AAPL going from 50% to 50.5%. Therefore it is more natural to measure changes in market weights using entropy $S(\mu_t) = -\sum_{i=1}^d \mu_{i,t}\log\mu_{i,t}$. If we apply Ito:
+
+$$
+dS(\mu_t) = -\sum_{i=1}^d \log\mu_{i,t}\,d\mu_{i,t} - \frac{1}{2}\sum_{i=1}^d \frac{1_{\{\mu_{i,t} > 0\}}}{\mu_{i,t}}\,d[\mu_i]_t = -\sum_{i=1}^d \log\mu_{i,t}\,d\mu_{i,t} - dA_t^H.
+$$
+
+Notice that $S(\mu_t)$ is bounded between $0$ and $\log d$, since all the $\mu_{it}$ are bounded between 0 and 1. This gives the bound $T_d \le \log d$, which is analogous to $1 - 1/d$ in Q2, and is attained by Fernholz's (2002) entropy portfolio $\pi_{i,t} = -\mu_{i,t}\log\mu_{i,t}/S(\mu_t)$. This is a contrarian strategi that is even more aggressive then the strategy based on Herfindahl index from Q1 and Q2. For $d = 3$ this is $log 3$. 
+
+The result of this question is the weakest, and I will try to revisit it in the future. To build some intuition start with $d = 2$ stocks. The weights are in the segment $[0, 1]$. If we start from $(1/2, 1/2)$ the expected entropy clock to reach a corner is $\log 2$. But for $d = 3$ the bound $\log 3$ is loose. To see why we can integrate the SDE from above
+
+$$
+S(\mu_T) - S(\mu_0) = -\int_0^T \sum_{i=1}^{d} \log\mu_{i,t}\,d\mu_{i,t} - A_{T}^H.
+$$
+
+We can take expectations under $Q$. Since the weights $\mu_t$ are martingales under $Q$ the first term disappears. One way to think about this is that the integral is the profit of a self-financing portfolio which should have zero expected gain under $Q$. If we start from $\mu_0 = (1/3, 1/3, 1/3)$ with $A_T^H = T$ gives $\mathbb{E}_Q[S(\mu_T)] - \log 3 = -T$, or $T = \log 3 - \mathbb{E}_Q[S(\mu_T)]$. Therefore, to reach $T = \log 3$ we need to land on the corners at time $T$ without hitting the segment between two corners early and freezing the clock which is impossible. Therefore $\mathbb{E}_Q[S(\mu_T)] > 0$ and $T_3 < \log 3$. Unfortunately we couldn't find a close form solution for the actual bound. Also we show that, differently from Q2, as $d \to \infty$ then we do converge to $log d$.
+
 
 ### 4. Which observable market constraints shorten the horizon? ([q4-observable-restrictions/](q4-observable-restrictions/))
 
