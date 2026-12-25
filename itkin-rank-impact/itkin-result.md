@@ -82,11 +82,11 @@ It saturates completely once $w \ge C\sup_{[s, t]}|R|/(\ell r_{\ast})$. If $R$ i
 
 The Lean 4 module [../lean/RelativeArbitrage/RankImpact.lean](../lean/RelativeArbitrage/RankImpact.lean) compiles with zero `sorry` (`lake build`) and machine-checks eight core algebraic and discrete theorems of the manuscript:
 
-1. `two_asset_clipping_optimality`: Exact equivalence of $p = \mathrm{clip}(-B/L, 0, 1)$ with minimizing $pg$ on $[0, 1]$ (Section 2).
+1. `two_asset_clipping_optimality`: Sufficiency of $p = \mathrm{clip}(-B/L, 0, 1)$ for minimizing $v(B + Lp)$ over $v \in [0, 1]$ (Section 2).
 2. `pair_sum_trace_identity`: Exact two-asset orthogonal-projector pair-sum formula (3.4).
-3. `discrete_linear_book_identity`: Equivalence of (6.1) with exact linear-book block execution $(q - q^-)^\top(Y^- + \frac{1}{2}D(q - q^-)) = 0$.
+3. `discrete_linear_book_identity`: Forward implication from discrete rebalancing (6.1) to exact linear-book block execution $(q - q^-)^\top(Y^- + \frac{1}{2}D(q - q^-)) = 0$.
 4. `round_trip_M_squared_identity` and `martingale_financing_drag`: Exact expansion $M^2 = C^2 + 4d(U - C) + R^2 - (R + d\theta)^2$ and exit drag $C(V_{\mathrm{end}} - 1) = -d(V_{\mathrm{end}} - 1)^2$ (Theorem 6.1).
-5. `cash_settlement_identity`, `ou_financing_identity`, and `free_set_slope_in_bounds`: Section 7 cash-settlement identity, OU financing equation (Theorem 7.1), and free-set monotonicity $-\alpha \le h' \le 1 - \alpha$ (Proposition 7.2).
+5. `cash_settlement_identity`, `ou_financing_identity`, and `free_set_slope_in_bounds`: Section 7 frozen-book cash-settlement identity $q^\top Y - \frac{d}{2}\|q\|^2 = U - \frac{3}{2}d$ ($n = 3$), Theorem 7.1 OU financing identity $q^\top X + \frac{d}{2}\|q - 1\|^2 = C + A + v^\top R + \frac{p^{-1}}{2}\|v\|^2$ under $Cs + \frac{3d}{2}s^2 = A + \frac{p^{-1} - d}{2}\|v\|^2$ ($n = 3$, $\sum R_i = \sum v_i = 0$), and Proposition 7.2 free-set slope bound $-\alpha \le h' = (\alpha L - (1 - \alpha)H)/F \le 1 - \alpha$ for $H + L + F = n$, $F > 0$, $\alpha = m/n$, $H \le m$, and $L \le n - m$.
 
 What remains outside Lean 4 for now (and verified on paper, with numerical checks in [verify.py](verify.py)) are continuous-time semimartingale SDE existence/stability, $C^{1,1}$ mollified Ito calculus and occupation-density local-time cancellation, Gibbs Hessian convergence, and weak/ucp convergence of joint limits.
 

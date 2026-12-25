@@ -246,7 +246,7 @@ The earlier checks cover the following results.
 2. **Theorem 2 (Herfindahl budget):** `herfindahl_value_identity` and `herfindahl_holdings_nonneg` ($\sum \theta_i \mu_i = V$ and $\theta_i \ge 0$).
 3. **Theorem 3 & reciprocal caps:** `theorem3_support_expansion` (exact expansion to $M_d - 4\delta^2(M_d - B^2)$) and `reciprocal_cap_radius_and_angle` ($R_k^2 = 1/k - 1/d$ and $\cos\alpha_k = 1 - d/[k(d-k)]$).
 4. **Theorem 10 (eigenvalue ceiling):** `eigenvalue_bound_optimization` and `eigenvalue_bound_strict` ($u^2 + (1 - cu)^2 M_d = M_d / (1 + c^2 M_d) < M_d$).
-5. **Section 13 (finite rebalancing):** `finite_rebalancing_telescope` (exact discrete squared-distance telescoping identity).
+5. **Section 13 (finite rebalancing):** `finite_rebalancing_telescope` (exact discrete squared-distance telescoping identity $-2\sum (x_k - c)\Delta x_k = \sum (\Delta x_k)^2 + (x_0 - c)^2 - (x_N - c)^2$).
 
 The continuous-time arguments are mathematical proofs in the text. The Lean module does not construct Brownian paths, prove the existence of the surviving martingale, establish the filtration and occupation time arguments, or formalize the change of law. The general superposition, compactness and geometric PDE arguments are also outside this module.
 

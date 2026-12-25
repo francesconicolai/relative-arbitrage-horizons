@@ -8,8 +8,8 @@ impact*:
 1. `two_asset_clipping_optimality`: `p = clip(-B/L, 0, 1)` minimizes `v * (B + L * p)`
    over `v ∈ [0, 1]` (Section 2, eq. (2.2)).
 2. `pair_sum_trace_identity`: Two-asset orthogonal-projector pair-sum formula (3.4).
-3. `discrete_linear_book_identity`: Exact equivalence of discrete rebalancing (6.1)
-   with linear-book block execution `(q - q⁻)ᵀ (Y⁻ + D(q - q⁻)/2) = 0`.
+3. `discrete_linear_book_identity`: Forward implication from discrete rebalancing (6.1)
+   to linear-book block execution `(q - q⁻)ᵀ (Y⁻ + D(q - q⁻)/2) = 0`.
 4. `round_trip_M_squared_identity`: Exact expansion `M^2 = C^2 + 4d(U - C) + R^2 - (R + dθ)^2`
    (Theorem 6.1).
 5. `martingale_financing_drag`: At exit (`θ = 0`), `U_end = C` implies

@@ -190,7 +190,7 @@ For a general Borel field $h(t, x)$, universal integrability first implies local
 The Lean 4 module [../lean/RelativeArbitrage/Q1.lean](../lean/RelativeArbitrage/Q1.lean) builds with zero `sorry` (`lake build`) and machine-checks the finite-dimensional algebraic and discrete pathwise engines of **both** proofs of Theorem 1 plus the $T = 2/3$ sharpness of Theorem 2:
 
 1. **Shared geometry:** `self_financing_value` and `self_financing_increment`.
-2. **Proof 1 core:** `long_only_from_concavity`, `guaranteed_gain_lower_bound`, and Vovk's discrete pathwise hedge (`vovk_diff_increment`, `vovk_square_telescope`, `vovk_hedge_payoff`).
+2. **Proof 1 core:** `long_only_from_concavity`, `guaranteed_gain_lower_bound`, and Vovk's discrete pathwise hedge (`vovk_diff_increment`: $D(X') - D(X) = 2(a_m - a_{m+1})\cdot(X' - X)$ for $D(X) = |X - a_{m+1}|^2 - |X - a_m|^2$; `vovk_square_telescope`: $2\sum D_k \Delta D_k = D_N^2 - D_0^2 - \sum (\Delta D_k)^2$; `vovk_hedge_payoff`: $C + 2\sum D_k \Delta D_k \ge D_N^2 \ge 0$ when $D_0 = 0$ and $\sum (\Delta D_k)^2 \le C$).
 3. **Proof 2 core:** `exit_midpoint_convexity`, `exit_second_diff_lower_bound`, `exit_tree_compensator_nonneg`, `exit_tree_long_only`, and `exit_tree_gain_lower_bound`.
 4. **Theorem 2 sharpness:** `quadratic_gain_at_vertex`, `quadratic_tie_at_two_thirds`, and `quadratic_loss_below_two_thirds`.
 

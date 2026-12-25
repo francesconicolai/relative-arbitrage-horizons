@@ -79,16 +79,27 @@ $$
 
 ### Stronger three-asset lower bound
 
-Write $(x, y, z)$ for the weights, $e = xy + yz + zx$, $p = xyz$, $L = 1 + 12e$, and $F = pL$. The tangent vector $q_x = x(y - z)(L + 12yz)$ (cyclically) satisfies $\sum q_i = DF \cdot q = 0$. Setting $D = g_x[q, q]$ and $N = -D^2 F[q, q]/p$, both $D$ and $N$ are explicit polynomials in $(e, p)$. On each fixed level of $F$, the ratio $-D^2 F[q, q]/g_x[q, q] = FN/(LD)$ decreases with $e$ because after sorting $(x, y, z) = (a+b+c, b+c, c)/s$ ($s = a + 2b + 3c$), all **133** nonzero coefficients of the degree-15 numerator $s^{15} C$ are strictly negative (largest $-2$). Evaluating the maximum along the smaller-root equal-weight branch $e = 2t - 3t^2$, $p = t^2(1 - 2t)$ ($t \in [0, 1/3]$) and reparametrizing $J \circ F$ into a subsolution gives
+Write $(x, y, z)$ for the weights, $e = xy + yz + zx$, $p = xyz$, $L = 1 + 12e$, and $F = pL$. The tangent vector $q_x = x(y - z)(L + 12yz)$ (cyclically) satisfies $\sum q_i = DF \cdot q = 0$. Setting $D = g_x[q, q]$ and $N = -D^2 F[q, q]/p$, both $D$ and $N$ are explicit polynomials in $(e, p)$:
+
+$$
+D(e, p) = 144e^3 - 3600e^2 p + 24e^2 + 360ep + e + 432p^2 + 39p,
+$$
+$$
+N(e, p) = -34560e^4 + 4896e^3 + 51840e^2 p + 1440e^2 - 103680ep^2 - 6048ep + 90e - 4320p^2 - 864p + 2.
+$$
+
+On each fixed level of $F$, the ratio $-D^2 F[q, q]/g_x[q, q] = FN/(LD)$ decreases with $e$ because after sorting $(x, y, z) = (a+b+c, b+c, c)/s$ ($s = a + 2b + 3c$), all **133** nonzero coefficients of the degree-15 numerator $s^{15} C$ are strictly negative (largest $-2$). Evaluating the maximum along the smaller-root equal-weight branch $e = 2t - 3t^2$, $p = t^2(1 - 2t)$ ($t \in [0, 1/3]$) and reparametrizing $J \circ F$ into a subsolution gives
 
 $$
 T_3 \ge \int_0^{1/3} \frac{2(1 - 3t)(1 + 36t - 60t^2)}{(1 - 2t)(1 + 24t - 24t^2)}\,dt > 0.541522668.
 $$
 
+For exact quadrature on $t \in [0, 1/3]$, the normalized deviations satisfy $q_1 = 3t - 1/2 \in [-1/2, 1/2]$ and $q_2 = 1 - \frac{3}{11}(1 + 24t - 24t^2) \in [-8/11, 8/11]$.
+
 ### Large-$d$ asymptotics
 
 - **Lower bound on $\log d - T_d$:** Stopping at the first time any coordinate hits $p \in (1/2, 1)$ and using the submartingale $e^{2t} X_i(1 - X_i)$ gives $\log d - T_d \ge 4(\log 2)p(1 - p)e^{-2L_d(p)}$, where $L_d(p) = h(p) + (1 - p)\log(d - 1)$. Choosing $p = 1 - 1/(2\log d)$ yields $\log d - T_d \ge (2\log 2/e + o(1))/\log d$.
-- **Upper bound on $\log d - T_d$:** On the $\binom{d}{2}$ two-dimensional sections $(x, y, z/n, \dots, z/n)$ ($n = d - 2$, $B = \log n$, $\varepsilon = 100/B$), the upper semicontinuous barrier $L = (H - \Phi)_+$ satisfies the subsolution test near the rays (negative definite Hessian of $\Phi$ via Schur complement $18\ell - 176\ell^2 < 0$), at shared rays (strict positive derivative along $d - 1$ balanced inward rays), and away from the rays ($D^2\Phi[(1, t),(1, t)]/(fm) \le -1 + 8/(\varepsilon B) + 24/(\varepsilon B)^2 < 0$). Comparison gives $\log d - T_d \le 4\varepsilon^2 + 100\varepsilon\log^2(4/\varepsilon) = O((\log\log d)^2/\log d)$.
+- **Upper bound on $\log d - T_d$:** On the $\binom{d}{2}$ two-dimensional sections $(x, y, z/n, \dots, z/n)$ ($n = d - 2$, $B = \log n$, $\varepsilon = 100/B$), the upper semicontinuous barrier $L = (H - \Phi)_+$ satisfies the subsolution test near the rays (for $\ell \ge 1$, negative definite Hessian of $\Phi$ via Schur complement $18\ell - 176\ell^2 < 0$), at shared rays (strict positive derivative along $d - 1$ balanced inward rays), and away from the rays ($D^2\Phi[(1, t),(1, t)]/(fm) \le -1 + 8/(\varepsilon B) + 24/(\varepsilon B)^2 < 0$). Comparison gives $\log d - T_d \le 4\varepsilon^2 + 100\varepsilon\log^2(4/\varepsilon) = O((\log\log d)^2/\log d)$.
 
 ## 5. Lean 4 Formalization and Its Current Boundary
 

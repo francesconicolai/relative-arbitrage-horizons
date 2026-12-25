@@ -120,7 +120,7 @@ If instead we cap expected peak concentration $`\mathbb{E}_P[\sup_{0 \le t \le T
 
 ## Verification and scope
 
-All deterministic algebraic, convex-analytic, and discrete pathwise cores across the repository are formalized in [lean/](lean/) (75 compiled Lean 4 theorems, zero `sorry`), with recent Q2 and Q4 additions audited under a FormalEcon-style ledger in [lean/ledger/STATUS.md](lean/ledger/STATUS.md). Continuous-time stochastic calculus (Ito decompositions, optional sampling, local times), geometric PDE regularity and viscosity comparison, and weak convergence on continuous path space remain paper proofs, supplemented by reproducible numerical checks in Python (`verify.py` in each folder) and C++ (`bounded-pricing-kernels/C3_Endpoint.cpp`). All results are working drafts shared for learning and independent scrutiny.
+All deterministic algebraic, convex-analytic, and discrete pathwise cores across the repository are formalized in [lean/](lean/) (76 public Lean 4 theorems, zero `sorry`), and all 76 declarations are audited under the FormalEcon-Lean ledger (row-by-row assumption records, non-vacuity and hypothesis-drop probes, and independent auditor/judge verdicts) in [lean/ledger/STATUS.md](lean/ledger/STATUS.md). Continuous-time stochastic calculus (Ito decompositions, optional sampling, local times), geometric PDE regularity and viscosity comparison, and weak convergence on continuous path space remain paper proofs, supplemented by reproducible numerical checks in Python (`verify.py` in each folder) and C++ (`bounded-pricing-kernels/C3_Endpoint.cpp`). All results are working drafts shared for learning and independent scrutiny.
 
 ## Reference papers
 
